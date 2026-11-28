@@ -1731,8 +1731,7 @@ function fceHome(){
     <button type="button" class="stile" id="c"><span class="t">Collocations</span><span class="s">${w.colloc.entries.length} collocations</span></button>
     <button type="button" class="stile" id="f"><span class="t">Fixed phrases</span><span class="s">${w.fixed.entries.length} phrases</span></button>
   </div>
-  <button type="button" class="menu-btn flash" id="fl"><span class="t">Flashcards</span><span class="s">${kn} / ${all} learned</span><span class="arr" aria-hidden="true">→</span></button>
-  <p class="note" style="margin-top:20px">All the tests here are written for this app. Cambridge also has free official sample tests: <a href="https://www.cambridgeenglish.org/exams-and-tests/first/preparation/" target="_blank" rel="noopener">cambridgeenglish.org</a></p>`;
+  <button type="button" class="menu-btn flash" id="fl"><span class="t">Flashcards</span><span class="s">${kn} / ${all} learned</span><span class="arr" aria-hidden="true">→</span></button>`;
   bindBack({name:"exams"}); bindMode(fceHome);
   document.getElementById("ft").onclick=()=>go(at({name:"fceTests"}));
   document.getElementById("fp").onclick=()=>go(at({name:"fceParts"}));
@@ -1815,12 +1814,18 @@ function fcePart(){
   const exp = x => finished ? `<p class="explain">${x.status==="ok"?"":`<b>Answer: ${esc(v.easy?answerOf(x):x.g.a.slice(0,3).join(" / "))}</b> · `}${x.g.e}</p>` : "";
   let body;
   if(p<4){
+    /* the gaps live in the text: tap one to see its options, or type straight into it */
     const text = esc(P.text).replace(/\[(\d)\]/g, (m,n)=>{
-      const x = v.gaps[n-1], st = x.status ? " "+x.status : "", wd = shown(x);
-      return `<span class="pgap${st}"><span class="num">${n}</span>${wd?esc(wd):"&nbsp;"}</span>`;
+      const ix = n-1, x = v.gaps[ix], st = x.status ? " "+x.status : "", wd = shown(x), lock = x.status==="ok" || finished;
+      const stem = p===3 ? `<span class="stem">${esc(x.g.w)}</span>` : "";
+      if(v.easy) return `<button type="button" class="pgap pick${st}${v.open===ix?" active":""}" data-pick="${ix}" ${lock?"disabled":""} aria-label="Gap ${n}${wd?": "+esc(wd):""}"><span class="num">${n}</span>${wd?esc(wd):"&nbsp;"}</button>${stem}`;
+      return `<span class="pgap ingap${st}"><span class="num">${n}</span><input class="gin" data-in="${ix}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap ${n}" value="${esc(x.typed)}" ${lock?"disabled":""}></span>${stem}`;
     });
-    body = `<div class="passage"><h3>${esc(P.title)}</h3>${text}</div>
-      ${v.gaps.map((x,ix)=>`<div class="gapline"><span class="gn">${ix+1}</span><div>${p===3?`<span class="kw">${esc(x.g.w)}</span>`:""}${field(x,ix)}${exp(x)}</div></div>`).join("")}`;
+    const pop = v.easy && v.open!=null && !finished ? (()=>{ const x = v.gaps[v.open];
+      return `<div class="gap-pop" id="gpop" role="dialog" aria-label="Options for gap ${v.open+1}">${p===3?`<span class="kw">${esc(x.g.w)}</span>`:""}<div class="chips">${x.opts.map((o,oi)=>
+        `<button type="button" class="chip" data-g="${v.open}" data-o="${oi}" aria-pressed="${x.sel===oi}">${esc(o.t)}</button>`).join("")}</div></div>`; })() : "";
+    body = `<div class="passage" id="psg"><h3>${esc(P.title)}</h3>${text}${pop}</div>
+      ${finished ? v.gaps.map((x,ix)=>`<div class="gapline"><span class="gn">${ix+1}</span><div>${p===3?`<span class="kw">${esc(x.g.w)}</span> `:""}<b>${esc(shown(x)||"—")}</b>${exp(x)}</div></div>`).join("") : ""}`;
   } else {
     body = v.gaps.map((x,ix)=>`<div class="kwt"><span class="gn">${ix+1}</span><div class="kwt-b">
       <p class="s1">${esc(x.g.s1)}</p><p class="kwd"><b class="kw">${esc(x.g.k)}</b></p>
@@ -1850,11 +1855,21 @@ function fcePart(){
     document.getElementById("redo").onclick=()=>{ view = {exam:"first", week:"fce"}; startPart(v.id, p, v.back); };
     return;
   }
-  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ const x = v.gaps[+b.dataset.g]; x.sel = +b.dataset.o; x.status = null; fcePart(); });
+  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    const x = v.gaps[+b.dataset.g]; x.sel = +b.dataset.o; x.status = null;
+    if(p<4) v.open = null;
+    const y = scrollY; fcePart(); scrollTo(0,y);
+  });
+  $app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.pick; v.open = v.open===i ? null : i; const y = scrollY; fcePart(); scrollTo(0,y); });
+  const gp = document.getElementById("gpop"), psg = document.getElementById("psg");
+  if(gp && psg){
+    const g = psg.querySelector(`[data-pick="${v.open}"]`), pr = psg.getBoundingClientRect(), r = g.getBoundingClientRect();
+    gp.style.top = (r.bottom - pr.top + 8) + "px";
+    gp.style.left = Math.max(8, Math.min(r.left - pr.left - 20, pr.width - gp.offsetWidth - 8)) + "px";
+  }
   $app.querySelectorAll("[data-in]").forEach(inp=>inp.oninput=()=>{
     const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null;
-    const gp = $app.querySelectorAll(".pgap, .kwt .gap")[+inp.dataset.in];
-    if(gp) gp.innerHTML = (p<4?`<span class="num">${+inp.dataset.in+1}</span>`:"") + (inp.value.trim()?esc(inp.value):"&nbsp;");
+    if(p===4){ const g4 = $app.querySelectorAll(".kwt .gap")[+inp.dataset.in]; if(g4) g4.innerHTML = inp.value.trim()?esc(inp.value):"&nbsp;"; }
     document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
   });
   document.getElementById("check").onclick=()=>{

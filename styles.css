@@ -628,3 +628,22 @@ html{scroll-padding-bottom:96px}
 .menu .menu-btn:nth-child(n){background:var(--sheet)}
 .stile:nth-child(n){background:var(--c1)}
 .menu .menu-btn:disabled{background:transparent}
+
+/* gaps you tap (options appear right there) or type into */
+.passage{position:relative}
+.pgap.pick{font:inherit;font-weight:700;cursor:pointer;min-height:30px;border-radius:6px 6px 0 0}
+.pgap.pick:not(:disabled):hover{background:var(--c1)}
+.pgap.pick.active{background:var(--c1);outline:2px solid var(--line);outline-offset:1px}
+.pgap.pick:disabled{cursor:default;color:inherit}
+.pgap.pick.ok:disabled{color:var(--ok)}
+.pgap.ingap{padding:0 2px}
+.gin{font:inherit;font-weight:700;color:var(--biro);width:7.5em;max-width:60vw;border:0;background:transparent;padding:2px 2px;text-align:center}
+.gin:focus{outline:none;background:var(--c1)}
+.pgap.ingap:focus-within{border-color:var(--biro)}
+.pgap.ok .gin{color:var(--ok)} .pgap.bad .gin{color:var(--bad)}
+.gin:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.stem{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--pencil);margin:0 4px 0 2px}
+.gap-pop{position:absolute;z-index:5;background:var(--sheet);border:2px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;max-width:calc(100% - 16px);box-sizing:border-box}
+.gap-pop .kw{margin:0 0 8px}
+.gap-pop .chips{gap:8px}
+.gap-pop .chip{min-height:40px;font-size:16px}
