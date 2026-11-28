@@ -345,12 +345,12 @@ function exerciseList(){
   $app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>startGrammar(w.grammar.find(x=>x.id===b.dataset.u), at({name:"exerciseList"})));
 }
 function startGrammar(u, back){
-  startSession({key:`${view.exam}:${view.week}:g:${u.id}`, title:u.title, back, items:shuffle(u.items), rules:true});
+  startSession({key:`${view.exam}:${view.week}:g:${u.id}${view.exam==="first" ? modeTag(fceMode()==="easy") : ""}`, title:u.title, back, items:shuffle(u.items), rules:true});
 }
 
 /* phrasal verbs / collocations: list + exercises */
 function vocab(){
-  const sec = week()[view.k], key = `${view.exam}:${view.week}:${view.k}`;
+  const sec = week()[view.k], key = `${view.exam}:${view.week}:${view.k}${view.exam==="first" ? modeTag(fceMode()==="easy") : ""}`;
   $app.innerHTML = `
   ${header(null, weekName(week()))}
   <div class="unit-head"><h2>${VOCAB[view.k]}</h2></div>
@@ -1754,7 +1754,10 @@ function fceWeek(){
 const fceTermItems = terms => fceItems(g=>g.v && terms.includes(g.v));
 const isDone = key => state.best[key]!==undefined;
 const doneCls = on => on ? " done" : "";
-function fceBest(t,p){ const b = state.best[`first:t${t}:p${p}`]; return b===undefined ? "" : `${Math.round(b*100)}%`; }
+/* easy and exam-like count separately: the easy version keeps its own scores */
+const modeTag = easy => easy ? ":easy" : "";
+const partBestKey = (t,p,easy=fceMode()==="easy") => `first:t${t}:p${p}${modeTag(easy)}`;
+function fceBest(t,p){ const b = state.best[partBestKey(t,p)]; return b===undefined ? "" : `${Math.round(b*100)}%`; }
 
 function modeSwitch(){
   return `<div class="mode-row"><span class="label">Mode</span><div class="level" role="group" aria-label="Mode">
@@ -1789,9 +1792,10 @@ function fceHome(){
 function fceTests(){
   $app.innerHTML = `${header(null, "B2 First")}
   <div class="unit-head"><h2>Tests</h2></div>
+  ${modeSwitch()}
   <div class="menu">${FCE.tests.map(t=>{ const done = [1,2,3,4].filter(p=>fceBest(t.id,p)).length;
     return `<button type="button" class="menu-btn${doneCls(done===4)}" data-t="${t.id}"><span class="t">Test ${t.id}</span><span class="s">${done?`${done} / 4 parts done`:[1,2,3,4].some(p=>savedPart(t.id,p))?"in progress":"4 parts"}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
-  bindBack(at({name:"week"}));
+  bindBack(at({name:"week"})); bindMode(fceTests);
   $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go(at({name:"fceTest", t:+b.dataset.t})));
 }
 function fceTest(){
@@ -1816,9 +1820,10 @@ function fcePartList(){
   const p = view.p;
   $app.innerHTML = `${header(null, "Parts")}
   <div class="unit-head"><span class="label">${PARTS[p].what}</span><h2>${PARTS[p].name}</h2></div>
+  ${modeSwitch()}
   <div class="menu">${FCE.tests.map(t=>`<button type="button" class="menu-btn${doneCls(fceBest(t.id,p))}" data-t="${t.id}"><span class="t">Test ${t.id}${p<4?` · ${esc(t["p"+p].title)}`:""}</span>
     <span class="s">${savedPart(t.id,p) ? "in progress" : fceBest(t.id,p) ? "best "+fceBest(t.id,p) : ""}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
-  bindBack(at({name:"fceParts"}));
+  bindBack(at({name:"fceParts"})); bindMode(fcePartList);
   $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startPart(+b.dataset.t, p, at({name:"fcePartList", p})));
 }
 function fceTopics(){
@@ -1828,25 +1833,25 @@ function fceTopics(){
   <p class="note">Choose a topic: first the explanation, then every exam question on it.</p>
   ${modeSwitch()}
   ${groups.map(g=>`<span class="label group-l">${g}</span><div class="menu">${w.grammar.filter(u=>u.group===g).map(u=>`
-    <button type="button" class="menu-btn${doneCls(isDone(`first:fce:g:${u.id}`))}" data-u="${u.id}"><span class="t">${esc(u.title)}</span><span class="s">${bestTag(`first:fce:g:${u.id}`)||u.items.length+" questions"}</span></button>`).join("")}</div>`).join("")}`;
+    <button type="button" class="menu-btn${doneCls(isDone(`first:fce:g:${u.id}${modeTag(fceMode()==="easy")}`))}" data-u="${u.id}"><span class="t">${esc(u.title)}</span><span class="s">${bestTag(`first:fce:g:${u.id}${modeTag(fceMode()==="easy")}`)||u.items.length+" questions"}</span></button>`).join("")}</div>`).join("")}`;
   bindBack(at({name:"week"})); bindMode(fceTopics);
   $app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>go(at({name:"explain", u:b.dataset.u})));
 }
 
 /* one part of a test, done like the real exam */
 /* a part left half done is kept in state.fceSave, so it can go on later */
-const partKey = (id,p) => `t${id}:p${p}`;
-function savedPart(id,p){ return (state.fceSave||{})[partKey(id,p)] || null; }
+const partKey = (id,p,easy=fceMode()==="easy") => `t${id}:p${p}${modeTag(easy)}`;
+function savedPart(id,p,easy){ return (state.fceSave||{})[partKey(id,p,easy)] || null; }
 function savePart(v){
   state.fceSave = state.fceSave || {};
-  state.fceSave[partKey(v.id,v.p)] = {easy:v.easy, round:v.round, first:v.first, earned:v.earned,
+  state.fceSave[partKey(v.id,v.p,v.easy)] = {easy:v.easy, round:v.round, first:v.first, earned:v.earned,
     gaps: v.gaps.map(x=>({o: x.opts ? x.opts.map(o=>o.t) : null, sel:x.sel, typed:x.typed, status:x.status, cl:x.cl, counted:!!x.counted}))};
   save();
 }
-function dropPart(id,p){ if(state.fceSave && state.fceSave[partKey(id,p)]){ delete state.fceSave[partKey(id,p)]; save(); } }
+function dropPart(id,p,easy){ const k = partKey(id,p,easy); if(state.fceSave && state.fceSave[k]){ delete state.fceSave[k]; save(); } }
 const partStarted = v => v.round>0 || v.gaps.some(x=>x.sel!==null || x.typed.trim());
 function startPart(id, p, back){
-  const t = FCE.tests.find(x=>x.id===id), sv = savedPart(id,p), easy = sv ? sv.easy : fceMode()==="easy";
+  const t = FCE.tests.find(x=>x.id===id), easy = fceMode()==="easy", sv = savedPart(id,p,easy);
   const qs = p===4 ? t.p4 : t["p"+p].gaps;
   const gaps = qs.map((g,i)=>{
     const s0 = sv && sv.gaps[i], x = {g, opts:null, clues: easy ? cluesFor(p, g) : null, cl:0, sel:null, typed:"", status:null};
@@ -1858,7 +1863,7 @@ function startPart(id, p, back){
 }
 /* leaving a part half done: keep it or start from zero next time */
 function leavePart(v){
-  if(!partStarted(v)){ dropPart(v.id, v.p); go(v.back); return; }
+  if(!partStarted(v)){ dropPart(v.id, v.p, v.easy); go(v.back); return; }
   const box = document.createElement("div");
   box.className = "pop-wrap";
   box.innerHTML = `<div class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
@@ -1872,7 +1877,7 @@ function leavePart(v){
   box.querySelector("#pop-x").onclick = close;
   box.onclick = e => { if(e.target===box) close(); };
   box.querySelector("#pop-save").onclick = () => { close(); savePart(v); go(v.back); };
-  box.querySelector("#pop-reset").onclick = () => { close(); dropPart(v.id, v.p); go(v.back); };
+  box.querySelector("#pop-reset").onclick = () => { close(); dropPart(v.id, v.p, v.easy); go(v.back); };
   box.querySelector("#pop-save").focus();
 }
 function fcePart(){
@@ -1927,7 +1932,7 @@ function fcePart(){
   </div>`;
   v.tick = false;
   if(finished){
-    dropPart(v.id, p);
+    dropPart(v.id, p, v.easy);
     bindBack(v.back);
     document.getElementById("done").onclick=()=>go(v.back);
     document.getElementById("redo").onclick=()=>{ view = {exam:"first", week:"fce"}; startPart(v.id, p, v.back); };
@@ -2002,7 +2007,7 @@ function fcePart(){
     if(v.round===0){
       v.first = v.gaps.filter(x=>x.status==="ok").length;
       v.earned = v.first*2; state.coins += v.first*2; if(v.first) v.tick = true;
-      const key = `first:t${v.id}:p${p}`, pct = v.first / n;
+      const key = partBestKey(v.id, p, v.easy), pct = v.first / n;
       if(state.best[key]===undefined || pct>state.best[key]) state.best[key] = pct;
     }
     const fresh = v.gaps.filter(x=>x.status==="ok" && !x.counted); fresh.forEach(x=>x.counted = true); countDay(fresh.length);
