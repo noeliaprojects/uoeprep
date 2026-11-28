@@ -669,3 +669,5 @@ html{scroll-padding-bottom:96px}
 .menu-btn.done .t::after{content:" ✓";color:#2f7a4f;font-weight:700}
 .pop{position:relative}
 .pop .actions{width:100%;margin-top:6px}
+.pop-clue{margin-top:10px;border-top:1.5px dashed var(--line);padding-top:8px}
+.pop-clue .clue{margin:0 0 6px}

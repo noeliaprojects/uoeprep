@@ -1638,7 +1638,7 @@ const FCE_ON = typeof FCE !== "undefined";
 const FCE_TAG = {causative:"passive", "wf-verb":"wf-adv"};
 const topicOf = t => FCE_TAG[t] || t;
 const PARTS = {
-  1:{name:"Part 1", what:"Multiple-choice cloze", task:"Choose the answer that best fits each gap."},
+  1:{name:"Part 1", what:"Multiple-choice cloze", task:"Choose the answer that best fits each gap.", easy:"Choose the answer that best fits each gap. Tap a gap to see the options and a clue."},
   2:{name:"Part 2", what:"Open cloze", task:"Write ONE word in each gap.", easy:"Write ONE word in each gap. Tap a gap to see a clue."},
   3:{name:"Part 3", what:"Word formation", task:"Use the word in capitals to form a word that fits each gap.", easy:"Use the word in capitals to form a word that fits each gap. Tap a gap to see clues."},
   4:{name:"Part 4", what:"Key word transformation", task:"Complete the second sentence so that it means the same as the first. Use the word given and write 2 to 5 words.", easy:"Complete the second sentence so that it means the same as the first. Use the word given and write 2 to 5 words. Use the clue if you need help."}
@@ -1671,7 +1671,7 @@ function fceItems(filter){
         const tp = TP(g.t), src = `Test ${t.id} · Part ${p}`;
         const base = {q:sentenceOf(P.text, ix+1, P.gaps), h:tp?tp.h:"Read the whole sentence.", e:`${g.e} <span class="src">${src}</span>`, topic:tp?tp.title:""};
         if(p===3) base.pre = `Word: <b class="kw">${esc(g.w)}</b>`;
-        out.push(p===1 ? Object.assign(base,{type:"mc", o:g.o}) : Object.assign(base,{type:"open", a:g.a, ph:p===3?"the new word":"one word", clues: easy ? cluesFor(p, g) : null}));
+        out.push(p===1 ? Object.assign(base,{type:"mc", o:g.o, clues: easy ? cluesFor(1, g) : null}) : Object.assign(base,{type:"open", a:g.a, ph:p===3?"the new word":"one word", clues: easy ? cluesFor(p, g) : null}));
       });
     });
     t.p4.forEach(q=>{ if(filter(q)) out.push(p4Item(q, `Test ${t.id} · Part 4`, easy)); });
@@ -1682,7 +1682,7 @@ function fceItems(filter){
     if(q.kind===4){ out.push(p4Item(q, "Extra practice", easy)); return; }
     const tp = TP(q.t), base = {q:q.q, h:tp?tp.h:"Read the whole sentence.", e:`${q.e} <span class="src">Extra practice · Part ${q.kind} style</span>`, topic:tp?tp.title:""};
     if(q.kind===3) base.pre = `Word: <b class="kw">${esc(q.w)}</b>`;
-    out.push(q.kind===1 ? Object.assign(base,{type:"mc", o:q.o}) : Object.assign(base,{type:"open", a:q.a, ph:q.kind===3?"the new word":"one word", clues: easy ? cluesFor(q.kind, q) : null}));
+    out.push(q.kind===1 ? Object.assign(base,{type:"mc", o:q.o, clues: easy ? cluesFor(1, q) : null}) : Object.assign(base,{type:"open", a:q.a, ph:q.kind===3?"the new word":"one word", clues: easy ? cluesFor(q.kind, q) : null}));
   });
   return out;
 }
@@ -1712,6 +1712,7 @@ function posP3(a, t){
   return "an adjective";
 }
 function cluesFor(kind, g){
+  if(kind===1) return g.c ? [{html:g.c}] : null;
   const tp = FCE.topics.find(x=>x.id===topicOf(g.t)) || {title:"", h:""};
   if(kind===2){
     const w = P2_TYPE[g.a[0]] ? `You need <b>${P2_TYPE[g.a[0]]}</b>.` : `You need a word that is part of a fixed phrase.`;
@@ -1848,7 +1849,7 @@ function startPart(id, p, back){
   const t = FCE.tests.find(x=>x.id===id), sv = savedPart(id,p), easy = sv ? sv.easy : fceMode()==="easy";
   const qs = p===4 ? t.p4 : t["p"+p].gaps;
   const gaps = qs.map((g,i)=>{
-    const s0 = sv && sv.gaps[i], x = {g, opts:null, clues: easy && p>1 ? cluesFor(p, g) : null, cl:0, sel:null, typed:"", status:null};
+    const s0 = sv && sv.gaps[i], x = {g, opts:null, clues: easy ? cluesFor(p, g) : null, cl:0, sel:null, typed:"", status:null};
     if(p===1) x.opts = s0 && s0.o && s0.o.length===g.o.length ? s0.o.map(o=>({t:o, ok:o===g.o[0]})) : shuffle(g.o.map((o,ix)=>({t:o, ok:ix===0})));
     if(s0) Object.assign(x, {sel:s0.sel, typed:s0.typed||"", status:s0.status, cl:s0.cl||0, counted:s0.counted});
     return x;
@@ -1895,7 +1896,7 @@ function fcePart(){
       const x = v.gaps[v.open];
       pop = choose
         ? `<div class="gap-pop" id="gpop" role="dialog" aria-label="Options for gap ${v.open+1}"><button type="button" class="pop-x" aria-label="Close">×</button><div class="chips">${x.opts.map((o,oi)=>
-            `<button type="button" class="chip" data-g="${v.open}" data-o="${oi}" aria-pressed="${x.sel===oi}">${esc(o.t)}</button>`).join("")}</div></div>`
+            `<button type="button" class="chip" data-g="${v.open}" data-o="${oi}" aria-pressed="${x.sel===oi}">${esc(o.t)}</button>`).join("")}</div>${x.clues ? `<div class="pop-clue">${clueBox(x.clues, x.cl, v.open)}</div>` : ""}</div>`
         : "";
     }
     body = `<div class="passage" id="psg"><h3>${esc(P.title)}</h3>${text}${pop}</div>
@@ -1915,7 +1916,7 @@ function fcePart(){
   const filled = v.gaps.every(x=>choose ? x.sel!==null : x.typed.trim());
   $app.innerHTML = `
   <div class="top"><button type="button" class="back" id="back">← Back</button>${coinBadge(v.tick)}</div>
-  <span class="label">Test ${t.id} · ${PARTS[p].name}${p>1 ? (v.easy ? " · Easy version" : " · Exam-like") : ""}${v.resumed && !finished ? " · Saved answers" : ""}</span>
+  <span class="label">Test ${t.id} · ${PARTS[p].name}${v.easy ? " · Easy version" : " · Exam-like"}${v.resumed && !finished ? " · Saved answers" : ""}</span>
   <div class="task">${esc(v.easy && PARTS[p].easy ? PARTS[p].easy : PARTS[p].task)}</div>
   ${body}
   <div aria-live="polite">${fb}</div>
@@ -1956,7 +1957,7 @@ function fcePart(){
   const bindClues = root => {
     root.querySelectorAll("[data-cl]").forEach(b=>{ b.onmousedown = e => e.preventDefault(); b.onclick=()=>{
       const i = +b.dataset.cl; v.gaps[i].cl++;
-      if(p<4) cluePop(i); else keep(()=>{});
+      if(p===1) keep(()=>{}); else if(p<4) cluePop(i); else keep(()=>{});
     }; });
     root.querySelectorAll("[data-ci]").forEach(b=>{ b.onmousedown = e => e.preventDefault(); b.onclick=()=>{
       const i = +b.dataset.ci, x = v.gaps[i]; x.typed = b.dataset.cw; if(x.status==="bad") x.status = null;
@@ -1966,6 +1967,7 @@ function fcePart(){
     }; });
   };
   if(p===4) bindClues($app);
+  if(p===1){ const gp0 = document.getElementById("gpop"); if(gp0) bindClues(gp0); }
   $app.querySelectorAll("[data-in]").forEach(inp=>{
     inp.oninput=()=>{
       const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null; autosave();
