@@ -623,3 +623,8 @@ html{scroll-padding-bottom:96px}
 .read-end{position:relative;height:2px;margin-top:8px}
 .read-coin{position:absolute;right:0;top:-6px;font-weight:800;font-size:14px;color:var(--ink);background:var(--c1);border:2px solid var(--line);border-radius:999px;padding:2px 9px;animation:sayUp 1.8s ease-out forwards}
 .topr{display:flex;align-items:center;gap:10px;min-width:0}
+
+/* one colour per screen: menus white, tiles all the same pastel */
+.menu .menu-btn:nth-child(n){background:var(--sheet)}
+.stile:nth-child(n){background:var(--c1)}
+.menu .menu-btn:disabled{background:transparent}
