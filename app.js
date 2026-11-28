@@ -26,24 +26,24 @@ const VOCAB = {phrasal:"Phrasal verbs", colloc:"Collocations", fixed:"Fixed phra
 const PET_SIZE = 10;
 const TIERS = ["Common","Special","Rare","Legendary","Epic"];
 const PETS = [
-  {id:"cat",e:"🐱",n:"Cat",t:0,p:20},{id:"dog",e:"🐶",n:"Dog",t:0,p:20},{id:"rabbit",e:"🐰",n:"Rabbit",t:0,p:20},
-  {id:"hamster",e:"🐹",n:"Hamster",t:0,p:20},{id:"turtle",e:"🐢",n:"Turtle",t:0,p:20},{id:"chick",e:"🐥",n:"Chick",t:0,p:20},
-  {id:"fox",e:"🦊",n:"Fox",t:1,p:60},{id:"panda",e:"🐼",n:"Panda",t:1,p:60},{id:"owl",e:"🦉",n:"Owl",t:1,p:60},
-  {id:"koala",e:"🐨",n:"Koala",t:1,p:60},{id:"otter",e:"🦦",n:"Otter",t:1,p:60},{id:"sloth",e:"🦥",n:"Sloth",t:1,p:60},
-  {id:"tiger",e:"🐯",n:"Tiger",t:2,p:150},{id:"octopus",e:"🐙",n:"Octopus",t:2,p:150},{id:"penguin",e:"🐧",n:"Penguin",t:2,p:150},
-  {id:"flamingo",e:"🦩",n:"Flamingo",t:2,p:150},{id:"hedgehog",e:"🦔",n:"Hedgehog",t:2,p:150},{id:"dolphin",e:"🐬",n:"Dolphin",t:2,p:150},
-  {id:"dragon",e:"🐉",n:"Dragon",t:3,p:400},{id:"unicorn",e:"🦄",n:"Unicorn",t:3,p:400},{id:"trex",e:"🦖",n:"T-Rex",t:3,p:400},{id:"whale",e:"🐋",n:"Blue whale",t:3,p:400},
+  {id:"cat",e:"🐱",n:"Cat",t:0,p:60},{id:"dog",e:"🐶",n:"Dog",t:0,p:60},{id:"rabbit",e:"🐰",n:"Rabbit",t:0,p:60},
+  {id:"hamster",e:"🐹",n:"Hamster",t:0,p:60},{id:"turtle",e:"🐢",n:"Turtle",t:0,p:60},{id:"chick",e:"🐥",n:"Chick",t:0,p:60},
+  {id:"fox",e:"🦊",n:"Fox",t:1,p:180},{id:"panda",e:"🐼",n:"Panda",t:1,p:180},{id:"owl",e:"🦉",n:"Owl",t:1,p:180},
+  {id:"koala",e:"🐨",n:"Koala",t:1,p:180},{id:"otter",e:"🦦",n:"Otter",t:1,p:180},{id:"sloth",e:"🦥",n:"Sloth",t:1,p:180},
+  {id:"tiger",e:"🐯",n:"Tiger",t:2,p:450},{id:"octopus",e:"🐙",n:"Octopus",t:2,p:450},{id:"penguin",e:"🐧",n:"Penguin",t:2,p:450},
+  {id:"flamingo",e:"🦩",n:"Flamingo",t:2,p:450},{id:"hedgehog",e:"🦔",n:"Hedgehog",t:2,p:450},{id:"dolphin",e:"🐬",n:"Dolphin",t:2,p:450},
+  {id:"dragon",e:"🐉",n:"Dragon",t:3,p:1200},{id:"unicorn",e:"🦄",n:"Unicorn",t:3,p:1200},{id:"trex",e:"🦖",n:"T-Rex",t:3,p:1200},{id:"whale",e:"🐋",n:"Blue whale",t:3,p:1200},
   /* more pets */
-  {id:"frog",e:"🐸",n:"Frog",t:0,p:20},{id:"pig",e:"🐷",n:"Pig",t:0,p:20},{id:"mouse",e:"🐭",n:"Mouse",t:0,p:20},
-  {id:"duck",e:"🦆",n:"Duck",t:0,p:20},{id:"snail",e:"🐌",n:"Snail",t:0,p:20},{id:"bee",e:"🐝",n:"Bee",t:0,p:20},
-  {id:"raccoon",e:"🦝",n:"Raccoon",t:1,p:60},{id:"kangaroo",e:"🦘",n:"Kangaroo",t:1,p:60},{id:"llama",e:"🦙",n:"Llama",t:1,p:60},
-  {id:"wolf",e:"🐺",n:"Wolf",t:1,p:60},{id:"parrot",e:"🦜",n:"Parrot",t:1,p:60},{id:"zebra",e:"🦓",n:"Zebra",t:1,p:60},
-  {id:"shark",e:"🦈",n:"Shark",t:2,p:150},{id:"lion",e:"🦁",n:"Lion",t:2,p:150},{id:"crocodile",e:"🐊",n:"Crocodile",t:2,p:150},
-  {id:"eagle",e:"🦅",n:"Eagle",t:2,p:150},{id:"peacock",e:"🦚",n:"Peacock",t:2,p:150},{id:"giraffe",e:"🦒",n:"Giraffe",t:2,p:150},
-  {id:"dino",e:"🦕",n:"Dino",t:3,p:400},{id:"sdragon",e:"🐲",n:"Baby dragon",t:3,p:400},
+  {id:"frog",e:"🐸",n:"Frog",t:0,p:60},{id:"pig",e:"🐷",n:"Pig",t:0,p:60},{id:"mouse",e:"🐭",n:"Mouse",t:0,p:60},
+  {id:"duck",e:"🦆",n:"Duck",t:0,p:60},{id:"snail",e:"🐌",n:"Snail",t:0,p:60},{id:"bee",e:"🐝",n:"Bee",t:0,p:60},
+  {id:"raccoon",e:"🦝",n:"Raccoon",t:1,p:180},{id:"kangaroo",e:"🦘",n:"Kangaroo",t:1,p:180},{id:"llama",e:"🦙",n:"Llama",t:1,p:180},
+  {id:"wolf",e:"🐺",n:"Wolf",t:1,p:180},{id:"parrot",e:"🦜",n:"Parrot",t:1,p:180},{id:"zebra",e:"🦓",n:"Zebra",t:1,p:180},
+  {id:"shark",e:"🦈",n:"Shark",t:2,p:450},{id:"lion",e:"🦁",n:"Lion",t:2,p:450},{id:"crocodile",e:"🐊",n:"Crocodile",t:2,p:450},
+  {id:"eagle",e:"🦅",n:"Eagle",t:2,p:450},{id:"peacock",e:"🦚",n:"Peacock",t:2,p:450},{id:"giraffe",e:"🦒",n:"Giraffe",t:2,p:450},
+  {id:"dino",e:"🦕",n:"Dino",t:3,p:1200},{id:"sdragon",e:"🐲",n:"Baby dragon",t:3,p:1200},
   /* characters */
-  {id:"alien",e:"👽",n:"Alien",t:4,p:800},{id:"robot",e:"🤖",n:"Robot",t:4,p:800},{id:"ghost",e:"👻",n:"Ghost",t:4,p:800},
-  {id:"wizard",e:"🧙",n:"Wizard",t:4,p:800},{id:"vampire",e:"🧛",n:"Vampire",t:4,p:800},{id:"genie",e:"🧞",n:"Genie",t:4,p:800}
+  {id:"alien",e:"👽",n:"Alien",t:4,p:2400},{id:"robot",e:"🤖",n:"Robot",t:4,p:2400},{id:"ghost",e:"👻",n:"Ghost",t:4,p:2400},
+  {id:"wizard",e:"🧙",n:"Wizard",t:4,p:2400},{id:"vampire",e:"🧛",n:"Vampire",t:4,p:2400},{id:"genie",e:"🧞",n:"Genie",t:4,p:2400}
 ];
 const petById = id => PETS.find(x=>x.id===id);
 const activePet = () => state.active && state.pets[state.active]!==undefined ? {pet:petById(state.active), name:state.pets[state.active]} : null;
@@ -103,7 +103,7 @@ function render(){
   ({exams, weeks, week:weekView, grammar, explainList, explain, exerciseList, vocab, practice, result, pet, shop, myPets, flash, study, ftest, places, games, wsearch, hangman, anagram, memory, timer, scratch, photos, postcards, postcardView, fceTests, fceTest, fceParts, fcePartList, fcePart})[view.name]();
 }
 function header(backTo, crumb){
-  return `<div class="top"><button type="button" class="back" id="back">← Back</button>${crumb?`<span class="label crumb">${esc(crumb)}</span>`:""}</div>`;
+  return `<div class="top"><button type="button" class="back" id="back">← Back</button><span class="topr">${crumb?`<span class="label crumb">${esc(crumb)}</span>`:""}${coinBadge()}</span></div>`;
 }
 function bindBack(to){ document.getElementById("back").onclick=()=>go(to); }
 function at(extra){ return Object.assign({exam:view.exam, week:view.week}, extra); }
@@ -246,9 +246,10 @@ function petPool(){
   const out = [];
   ["phrasal","colloc","fixed"].forEach(k=>{
     const seen = new Set(), entries = [];
-    EXAMS.forEach(x=>x.weeks.forEach(w=>(w[k]?w[k].entries:[]).forEach(e=>{ if(!seen.has(e.term)){ seen.add(e.term); entries.push(e); } })));
+    const W = EXAMS.flatMap(x=>x.weeks).concat(FCE_ON ? [fceWeek()] : []);
+    W.forEach(w=>(w[k]?w[k].entries:[]).forEach(e=>{ if(!seen.has(e.term)){ seen.add(e.term); entries.push(e); } }));
     const items = [];
-    EXAMS.forEach(x=>x.weeks.forEach(w=>(w[k]?w[k].items:[]).forEach(it=>items.push(it))));
+    W.forEach(w=>(w[k]?w[k].items:[]).forEach(it=>items.push(it)));
     vocabItems({entries, items}).forEach(it=>out.push(it));
   });
   return out;
@@ -323,6 +324,7 @@ function explain(){
   <button type="button" class="btn wide" id="go">Practise this</button>`;
   bindBack(at({name:"explainList"}));
   document.getElementById("go").onclick=()=>startGrammar(u, at({name:"explain", u:u.id}));
+  readReward(`ex:${view.exam}:${view.week}:${u.id}`);
 }
 function exerciseList(){
   const w = week();
@@ -365,6 +367,7 @@ function vocab(){
       <div class="ex">${exHTML(e.ex)}</div>
     </div>`;}).join("")}</div>`;
   bindBack(at({name:"week"}));
+  readReward(`voc:${view.exam}:${view.week}:${view.k}`);
   if(view.exam==="first"){
     const k = view.k, back = at({name:"vocab", k});
     document.getElementById("examq").onclick=()=>startSession({key:`first:fce:${k}:exam`, title:`${VOCAB[k]} in the tests`, back, items:shuffle(fceTermItems(sec.entries.map(e=>e.term)))});
@@ -448,7 +451,9 @@ function study(){
   card.onclick = turn;
   card.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); turn(); } };
   rate.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
-    const r = +b.dataset.r; state.cards[c.id] = r; save();
+    const r = +b.dataset.r; state.cards[c.id] = r;
+    state.studied = (state.studied||0) + 1; if(state.studied % 5 === 0) state.coins++;
+    save();
     v.queue.shift();
     if(r===0) v.queue.splice(Math.min(3, v.queue.length), 0, c);
     else if(r===1) v.queue.push(c);
@@ -518,9 +523,10 @@ function ftest(){
     });
     if(v.round===0){
       v.first = v.gaps.filter(x=>x.status==="ok").length;
-      v.earned = v.first; state.coins += v.first; if(v.first) v.tick = true;
+      v.earned = v.first*2; state.coins += v.first*2; if(v.first) v.tick = true;
     }
     const fresh = v.gaps.filter(x=>x.status==="ok" && !x.counted); fresh.forEach(x=>x.counted = true); countDay(fresh.length);
+    if(v.round>0 && fresh.length){ state.coins += fresh.length; v.earned += fresh.length; v.tick = true; }
     save(); v.round++; ftest();
   };
 }
@@ -609,7 +615,7 @@ function settle(it, ok){
   else { it.done = true; it.result = "bad"; }
   if(it.done && !view.seen.has(it.uid)){
     view.seen.add(it.uid);
-    if(it.result==="ok" && it.tries===0){ view.firstRight++; state.coins++; view.earned = (view.earned||0)+1; view.tick = true; }
+    if(it.result==="ok"){ const c = it.tries===0 ? 2 : 1; if(it.tries===0) view.firstRight++; state.coins += c; view.earned = (view.earned||0)+c; view.tick = true; }
     if(it.result==="ok"){ countDay(1); save(); }
   }
 }
@@ -662,7 +668,7 @@ function result(){
 /* ── daily goal, streak, scratch cards ── */
 const GOAL = 10;                 // right answers in a day, not in a row
 const TICKET_EVERY = 3;          // a scratch card every 3 days in a row
-const GAME_CAP = 40;             // most coins a day from games
+const GAME_CAP = 120;            // most coins a day from games
 const PRIZE_PHOTOS = [];         // e.g. ["prizes/sunset.jpg", …]: teacher's photos
 const dayKey = (d=new Date()) => d.toLocaleDateString("en-CA");
 const todayCount = () => (state.days||{})[dayKey()] || 0;
@@ -709,13 +715,13 @@ function celebrate(s, ticket){
 /* ── places: scenes drawn in SVG so they look the same on every phone ── */
 const PLACES = [
   {id:"garden", n:"Garden", p:0},
-  {id:"beach", n:"Beach", p:120},
-  {id:"forest", n:"Forest", p:150},
-  {id:"snow", n:"Snowy mountains", p:150},
-  {id:"desert", n:"Desert", p:200},
-  {id:"city", n:"City at night", p:250},
-  {id:"sea", n:"Under the sea", p:350},
-  {id:"space", n:"Space", p:500}
+  {id:"beach", n:"Beach", p:360},
+  {id:"forest", n:"Forest", p:450},
+  {id:"snow", n:"Snowy mountains", p:450},
+  {id:"desert", n:"Desert", p:600},
+  {id:"city", n:"City at night", p:750},
+  {id:"sea", n:"Under the sea", p:1050},
+  {id:"space", n:"Space", p:1500}
 ];
 function sceneSVG(id){
   const S = {
@@ -836,7 +842,7 @@ function rollPrize(){
   }
   if(notOwned.length && r < 0.82) return {t:"place", id:notOwned[Math.floor(Math.random()*notOwned.length)].id};
   const c = Math.random();
-  return {t:"coins", n: c<0.55 ? 10 : c<0.85 ? 25 : 50};
+  return {t:"coins", n: c<0.55 ? 30 : c<0.85 ? 75 : 150};
 }
 function prizeHTML(p){
   if(p.t==="coins") return `<div class="prize"><div class="prize-big">🪙</div><b>${p.n} coins</b></div>`;
@@ -899,16 +905,17 @@ function photos(){
 /* ── games ── */
 function gameEntries(){
   const seen = new Set(), out = [];
-  EXAMS.forEach(x=>x.weeks.forEach(w=>["phrasal","colloc","fixed"].forEach(k=>(w[k]?w[k].entries:[]).forEach(e=>{
+  const weeksAll = EXAMS.flatMap(x=>x.weeks).concat(FCE_ON ? [fceWeek()] : []);
+  weeksAll.forEach(w=>["phrasal","colloc","fixed"].forEach(k=>(w[k]?w[k].entries:[]).forEach(e=>{
     const phrase = e.term.replace(/\(.*?\)/g,"").replace(/…/g," ").replace(/\b(someone's|someone|something)\b/g,"").replace(/^(be|the)\s+/,"").replace(/\s+/g," ").trim();
     if(phrase && !seen.has(phrase)){ seen.add(phrase); out.push({term:phrase, m:e.m, k}); }
-  }))));
+  })));
   return out;
 }
 const lettersOf = t => t.toUpperCase().replace(/[^A-Z]/g,"");
 function giveGameCoins(n){
   const d = dayKey(); if(state.gc.d!==d) state.gc = {d, n:0};
-  const g = Math.max(0, Math.min(n, GAME_CAP - state.gc.n));
+  const g = Math.max(0, Math.min(n*2, GAME_CAP - state.gc.n));
   state.gc.n += g; state.coins += g; save();
   return {got:g, capped:g<n};
 }
@@ -930,7 +937,7 @@ function games(){
     {id:"g4", t:"Memory", s:"match the pairs"},
     {id:"g5", t:"60 seconds", s:state.best60?`best: ${state.best60}`:"as many as you can"}
   ]) : `<p class="note">The games open when there's more vocabulary in your classes.</p>`}
-  <p class="note" style="margin-top:20px">Words from all your classes. You can win up to ${GAME_CAP} coins a day with games.</p>`;
+  <p class="note" style="margin-top:20px">Words from all your classes and from B2 First. You can win up to ${GAME_CAP} coins a day with games.</p>`;
   bindBack({name:"pet"});
   document.getElementById("g0").onclick=()=>{ if(petPool().length>=4) startPetQuiz(); };
   if(!ok) return;
@@ -1671,6 +1678,13 @@ function fceItems(filter){
     t.p4.forEach(q=>{ if(filter(q)) out.push(p4Item(q, `Test ${t.id} · Part 4`, easy)); });
   });
   FCE.extra.forEach(q=>{ if(filter(q)) out.push(p4Item(q, "Extra practice", easy)); });
+  (FCE.bank||[]).forEach(q=>{
+    if(!filter(q)) return;
+    if(q.kind===4){ out.push(p4Item(q, "Extra practice", easy)); return; }
+    const tp = TP(q.t), base = {q:q.q, h:tp?tp.h:"Read the whole sentence.", e:`${q.e} <span class="src">Extra practice · Part ${q.kind} style</span>`, topic:tp?tp.title:""};
+    if(q.kind===3) base.pre = `Word: <b class="kw">${esc(q.w)}</b>`;
+    out.push(q.kind===1 || easy ? Object.assign(base,{type:"mc", o:q.o}) : Object.assign(base,{type:"open", a:q.a, ph:q.kind===3?"the new word":"one word"}));
+  });
   return out;
 }
 function p4Item(q, src, easy){
@@ -1848,15 +1862,29 @@ function fcePart(){
     v.gaps.forEach(x=>{ x.status = v.easy ? (x.opts[x.sel].ok ? "ok" : "bad") : (fceMatch(x.typed, x.g.a) ? "ok" : "bad"); });
     if(v.round===0){
       v.first = v.gaps.filter(x=>x.status==="ok").length;
-      v.earned = v.first; state.coins += v.first; if(v.first) v.tick = true;
+      v.earned = v.first*2; state.coins += v.first*2; if(v.first) v.tick = true;
       const key = `first:t${v.id}:p${p}`, pct = v.first / n;
       if(state.best[key]===undefined || pct>state.best[key]) state.best[key] = pct;
     }
     const fresh = v.gaps.filter(x=>x.status==="ok" && !x.counted); fresh.forEach(x=>x.counted = true); countDay(fresh.length);
+    if(v.round>0 && fresh.length){ state.coins += fresh.length; v.earned += fresh.length; v.tick = true; }
     save(); v.round++; fcePart(); window.scrollTo(0,0);
   };
 }
 
+/* small reward for reading a page to the end: 1 coin, once a day per page */
+function readReward(key){
+  const end = document.createElement("div"); end.className = "read-end"; $app.appendChild(end);
+  state.read = state.read || {};
+  if(state.read[key]===dayKey() || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es=>{
+    if(!es.some(e=>e.isIntersecting) || state.read[key]===dayKey()) return;
+    io.disconnect(); state.read[key] = dayKey(); state.coins++; save();
+    const c = document.getElementById("coins"); if(c){ c.textContent = `🪙 ${state.coins}`; c.classList.remove("tick"); void c.offsetWidth; c.classList.add("tick"); }
+    const t = document.createElement("span"); t.className = "read-coin"; t.textContent = "+1 🪙"; end.appendChild(t);
+  }, {threshold:1});
+  io.observe(end);
+}
 /* open straight on the only exam / week when there's just one */
 render();
 

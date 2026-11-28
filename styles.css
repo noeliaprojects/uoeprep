@@ -620,3 +620,6 @@ html{scroll-padding-bottom:96px}
 .entry .et{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .entry .et .chip.mini{margin-left:auto}
 .kwt .gn{font-family:var(--f-mono);font-size:13px;width:26px;height:26px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--pencil);display:grid;place-items:center;color:var(--pencil)}
+.read-end{position:relative;height:2px;margin-top:8px}
+.read-coin{position:absolute;right:0;top:-6px;font-weight:800;font-size:14px;color:var(--ink);background:var(--c1);border:2px solid var(--line);border-radius:999px;padding:2px 9px;animation:sayUp 1.8s ease-out forwards}
+.topr{display:flex;align-items:center;gap:10px;min-width:0}
