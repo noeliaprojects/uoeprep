@@ -684,7 +684,12 @@ html{scroll-padding-bottom:96px}
 .btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
 
 /* share */
-.share-btn{margin-top:18px}
+.home-foot{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px}
+.home-foot .foot-link{margin:0;text-align:left;max-width:170px}
+.share-sq{width:80px;height:80px;flex-shrink:0;display:grid;place-items:center;align-content:center;gap:4px;padding:6px;background:var(--c4);color:var(--ink);border:2px solid var(--line);border-radius:20px;box-shadow:3px 3px 0 var(--line);font:inherit;font-family:var(--f-display);font-weight:600;font-size:12px;line-height:1.1;text-align:center;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.share-sq img{width:30px;height:30px;border-radius:6px;background:#fff;padding:3px;border:1.5px solid var(--line)}
+.share-sq:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.share-sq:focus-visible{outline:3px solid var(--line);outline-offset:3px}
 .qr{display:grid;place-items:center;margin:14px 0 6px}
 .qr img{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:3px 3px 0 var(--line);width:220px;height:220px}
 .share-url{text-align:center;font-weight:700;word-break:break-all;user-select:all;-webkit-user-select:all}

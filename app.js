@@ -129,8 +129,10 @@ function exams(){
       <span class="t">${esc(x.name)}</span>${ok?'<span class="arr" aria-hidden="true">→</span>':'<span class="soon">Coming soon</span>'}</button>`;
   }).join("")}</div>
   ${installHTML()}
-  <button type="button" class="menu-btn share-btn" id="sharebtn"><span class="t">Share the app</span><span class="s">QR code and link for friends</span><span class="arr" aria-hidden="true">→</span></button>
-  <button type="button" class="foot-link" id="privacy">Privacy: what this app saves</button>`;
+  <div class="home-foot">
+    <button type="button" class="share-sq" id="sharebtn"><img src="icons/qr.svg" width="30" height="30" alt=""><span>Share the app</span></button>
+    <button type="button" class="foot-link" id="privacy">Privacy: what this app saves</button>
+  </div>`;
   document.getElementById("privacy").onclick=()=>go({name:"privacy"});
   document.getElementById("sharebtn").onclick=()=>go({name:"share"});
   $app.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>go(b.dataset.exam==="first" ? {name:"week", exam:"first", week:"fce"} : {name:"weeks", exam:b.dataset.exam}));
