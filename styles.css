@@ -667,3 +667,5 @@ html{scroll-padding-bottom:96px}
 /* done: mint card with a tick, like Speaking Corner */
 .menu .menu-btn.done{background:var(--c3)}
 .menu-btn.done .t::after{content:" ✓";color:#2f7a4f;font-weight:700}
+.pop{position:relative}
+.pop .actions{width:100%;margin-top:6px}

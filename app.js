@@ -1789,7 +1789,7 @@ function fceTests(){
   $app.innerHTML = `${header(null, "B2 First")}
   <div class="unit-head"><h2>Tests</h2></div>
   <div class="menu">${FCE.tests.map(t=>{ const done = [1,2,3,4].filter(p=>fceBest(t.id,p)).length;
-    return `<button type="button" class="menu-btn${doneCls(done===4)}" data-t="${t.id}"><span class="t">Test ${t.id}</span><span class="s">${done?`${done} / 4 parts done`:"4 parts"}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
+    return `<button type="button" class="menu-btn${doneCls(done===4)}" data-t="${t.id}"><span class="t">Test ${t.id}</span><span class="s">${done?`${done} / 4 parts done`:[1,2,3,4].some(p=>savedPart(t.id,p))?"in progress":"4 parts"}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
   bindBack(at({name:"week"}));
   $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go(at({name:"fceTest", t:+b.dataset.t})));
 }
@@ -1799,7 +1799,7 @@ function fceTest(){
   <div class="unit-head"><h2>Test ${t.id}</h2></div>
   ${modeSwitch()}
   <div class="menu">${[1,2,3,4].map(p=>`<button type="button" class="menu-btn${doneCls(fceBest(t.id,p))}" data-p="${p}"><span class="t">${PARTS[p].name}</span>
-    <span class="s">${fceBest(t.id,p) ? "best "+fceBest(t.id,p) : PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
+    <span class="s">${savedPart(t.id,p) ? "in progress" : fceBest(t.id,p) ? "best "+fceBest(t.id,p) : PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
   bindBack(at({name:"fceTests"})); bindMode(fceTest);
   $app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>startPart(t.id, +b.dataset.p, at({name:"fceTest", t:t.id})));
 }
@@ -1816,7 +1816,7 @@ function fcePartList(){
   $app.innerHTML = `${header(null, "Parts")}
   <div class="unit-head"><span class="label">${PARTS[p].what}</span><h2>${PARTS[p].name}</h2></div>
   <div class="menu">${FCE.tests.map(t=>`<button type="button" class="menu-btn${doneCls(fceBest(t.id,p))}" data-t="${t.id}"><span class="t">Test ${t.id}${p<4?` · ${esc(t["p"+p].title)}`:""}</span>
-    <span class="s">${fceBest(t.id,p) ? "best "+fceBest(t.id,p) : ""}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
+    <span class="s">${savedPart(t.id,p) ? "in progress" : fceBest(t.id,p) ? "best "+fceBest(t.id,p) : ""}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
   bindBack(at({name:"fceParts"}));
   $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startPart(+b.dataset.t, p, at({name:"fcePartList", p})));
 }
@@ -1833,11 +1833,46 @@ function fceTopics(){
 }
 
 /* one part of a test, done like the real exam */
+/* a part left half done is kept in state.fceSave, so it can go on later */
+const partKey = (id,p) => `t${id}:p${p}`;
+function savedPart(id,p){ return (state.fceSave||{})[partKey(id,p)] || null; }
+function savePart(v){
+  state.fceSave = state.fceSave || {};
+  state.fceSave[partKey(v.id,v.p)] = {easy:v.easy, round:v.round, first:v.first, earned:v.earned,
+    gaps: v.gaps.map(x=>({o: x.opts ? x.opts.map(o=>o.t) : null, sel:x.sel, typed:x.typed, status:x.status, cl:x.cl, counted:!!x.counted}))};
+  save();
+}
+function dropPart(id,p){ if(state.fceSave && state.fceSave[partKey(id,p)]){ delete state.fceSave[partKey(id,p)]; save(); } }
+const partStarted = v => v.round>0 || v.gaps.some(x=>x.sel!==null || x.typed.trim());
 function startPart(id, p, back){
-  const t = FCE.tests.find(x=>x.id===id), easy = fceMode()==="easy";
+  const t = FCE.tests.find(x=>x.id===id), sv = savedPart(id,p), easy = sv ? sv.easy : fceMode()==="easy";
   const qs = p===4 ? t.p4 : t["p"+p].gaps;
-  go(at({name:"fcePart", id, p, back, easy, round:0, earned:0, first:0, open:null,
-    gaps: qs.map(g=>({g, opts: p===1 ? shuffle(g.o.map((o,ix)=>({t:o, ok:ix===0}))) : null, clues: easy && p>1 ? cluesFor(p, g) : null, cl:0, sel:null, typed:"", status:null}))}));
+  const gaps = qs.map((g,i)=>{
+    const s0 = sv && sv.gaps[i], x = {g, opts:null, clues: easy && p>1 ? cluesFor(p, g) : null, cl:0, sel:null, typed:"", status:null};
+    if(p===1) x.opts = s0 && s0.o && s0.o.length===g.o.length ? s0.o.map(o=>({t:o, ok:o===g.o[0]})) : shuffle(g.o.map((o,ix)=>({t:o, ok:ix===0})));
+    if(s0) Object.assign(x, {sel:s0.sel, typed:s0.typed||"", status:s0.status, cl:s0.cl||0, counted:s0.counted});
+    return x;
+  });
+  go(at({name:"fcePart", id, p, back, easy, round: sv ? sv.round : 0, earned: sv ? sv.earned : 0, first: sv ? sv.first : 0, open:null, resumed:!!sv, gaps}));
+}
+/* leaving a part half done: keep it or start from zero next time */
+function leavePart(v){
+  if(!partStarted(v)){ dropPart(v.id, v.p); go(v.back); return; }
+  const box = document.createElement("div");
+  box.className = "pop-wrap";
+  box.innerHTML = `<div class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+    <button type="button" class="pop-x" id="pop-x" aria-label="Keep going">×</button>
+    <h3 id="pop-t">Leave this part?</h3>
+    <p>Save your answers to finish it later, or reset it.</p>
+    <div class="actions"><button type="button" class="btn ghost" id="pop-reset">Reset</button><button type="button" class="btn" id="pop-save">Save progress</button></div>
+  </div>`;
+  document.body.appendChild(box);
+  const close = () => box.remove();
+  box.querySelector("#pop-x").onclick = close;
+  box.onclick = e => { if(e.target===box) close(); };
+  box.querySelector("#pop-save").onclick = () => { close(); savePart(v); go(v.back); };
+  box.querySelector("#pop-reset").onclick = () => { close(); dropPart(v.id, v.p); go(v.back); };
+  box.querySelector("#pop-save").focus();
 }
 function fcePart(){
   const v = view, t = FCE.tests.find(x=>x.id===v.id), p = v.p, P = p<4 ? t["p"+p] : null, choose = p===1;
@@ -1880,7 +1915,7 @@ function fcePart(){
   const filled = v.gaps.every(x=>choose ? x.sel!==null : x.typed.trim());
   $app.innerHTML = `
   <div class="top"><button type="button" class="back" id="back">← Back</button>${coinBadge(v.tick)}</div>
-  <span class="label">Test ${t.id} · ${PARTS[p].name}${p>1 ? (v.easy ? " · Easy version" : " · Exam-like") : ""}</span>
+  <span class="label">Test ${t.id} · ${PARTS[p].name}${p>1 ? (v.easy ? " · Easy version" : " · Exam-like") : ""}${v.resumed && !finished ? " · Saved answers" : ""}</span>
   <div class="task">${esc(v.easy && PARTS[p].easy ? PARTS[p].easy : PARTS[p].task)}</div>
   ${body}
   <div aria-live="polite">${fb}</div>
@@ -1890,12 +1925,17 @@ function fcePart(){
       : `<button type="button" class="btn" id="check" ${filled?"":"disabled"}>${v.round===0?"Check":"Check again"}</button>`}
   </div>`;
   v.tick = false;
-  bindBack(v.back);
   if(finished){
+    dropPart(v.id, p);
+    bindBack(v.back);
     document.getElementById("done").onclick=()=>go(v.back);
     document.getElementById("redo").onclick=()=>{ view = {exam:"first", week:"fce"}; startPart(v.id, p, v.back); };
     return;
   }
+  document.getElementById("back").onclick = () => leavePart(v);
+  /* answers are also kept as they go, in case the app is closed */
+  if(partStarted(v)) savePart(v);
+  let st0; const autosave = () => { clearTimeout(st0); st0 = setTimeout(()=>{ if(view===v && partStarted(v)) savePart(v); }, 600); };
   const keep = f => { const y = scrollY; f(); fcePart(); scrollTo(0,y); };
   $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>keep(()=>{ const x = v.gaps[+b.dataset.g]; x.sel = +b.dataset.o; x.status = null; v.open = null; }));
   $app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>keep(()=>{ const i = +b.dataset.pick; v.open = v.open===i ? null : i; }));
@@ -1920,7 +1960,7 @@ function fcePart(){
     }; });
     root.querySelectorAll("[data-ci]").forEach(b=>{ b.onmousedown = e => e.preventDefault(); b.onclick=()=>{
       const i = +b.dataset.ci, x = v.gaps[i]; x.typed = b.dataset.cw; if(x.status==="bad") x.status = null;
-      const inp = $app.querySelector(`[data-in="${i}"]`); if(inp){ inp.value = x.typed; }
+      const inp = $app.querySelector(`[data-in="${i}"]`); if(inp){ inp.value = x.typed; } autosave();
       const old = document.getElementById("cpop"); if(old) old.remove();
       document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
     }; });
@@ -1928,7 +1968,7 @@ function fcePart(){
   if(p===4) bindClues($app);
   $app.querySelectorAll("[data-in]").forEach(inp=>{
     inp.oninput=()=>{
-      const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null;
+      const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null; autosave();
       if(p===4){ const g4 = $app.querySelectorAll(".kwt .gap")[+inp.dataset.in]; if(g4) g4.innerHTML = inp.value.trim()?esc(inp.value):"&nbsp;"; }
       document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
     };
