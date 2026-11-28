@@ -526,7 +526,6 @@ function ftest(){
       v.earned = v.first*2; state.coins += v.first*2; if(v.first) v.tick = true;
     }
     const fresh = v.gaps.filter(x=>x.status==="ok" && !x.counted); fresh.forEach(x=>x.counted = true); countDay(fresh.length);
-    if(v.round>0 && fresh.length){ state.coins += fresh.length; v.earned += fresh.length; v.tick = true; }
     save(); v.round++; ftest();
   };
 }
@@ -615,7 +614,7 @@ function settle(it, ok){
   else { it.done = true; it.result = "bad"; }
   if(it.done && !view.seen.has(it.uid)){
     view.seen.add(it.uid);
-    if(it.result==="ok"){ const c = it.tries===0 ? 2 : 1; if(it.tries===0) view.firstRight++; state.coins += c; view.earned = (view.earned||0)+c; view.tick = true; }
+    if(it.result==="ok" && it.tries===0){ view.firstRight++; state.coins += 2; view.earned = (view.earned||0)+2; view.tick = true; }
     if(it.result==="ok"){ countDay(1); save(); }
   }
 }
@@ -1867,7 +1866,6 @@ function fcePart(){
       if(state.best[key]===undefined || pct>state.best[key]) state.best[key] = pct;
     }
     const fresh = v.gaps.filter(x=>x.status==="ok" && !x.counted); fresh.forEach(x=>x.counted = true); countDay(fresh.length);
-    if(v.round>0 && fresh.length){ state.coins += fresh.length; v.earned += fresh.length; v.tick = true; }
     save(); v.round++; fcePart(); window.scrollTo(0,0);
   };
 }
