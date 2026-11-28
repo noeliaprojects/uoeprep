@@ -1751,6 +1751,8 @@ function fceWeek(){
   return FCE_W;
 }
 const fceTermItems = terms => fceItems(g=>g.v && terms.includes(g.v));
+const isDone = key => state.best[key]!==undefined;
+const doneCls = on => on ? " done" : "";
 function fceBest(t,p){ const b = state.best[`first:t${t}:p${p}`]; return b===undefined ? "" : `${Math.round(b*100)}%`; }
 
 function modeSwitch(){
@@ -1787,7 +1789,7 @@ function fceTests(){
   $app.innerHTML = `${header(null, "B2 First")}
   <div class="unit-head"><h2>Tests</h2></div>
   <div class="menu">${FCE.tests.map(t=>{ const done = [1,2,3,4].filter(p=>fceBest(t.id,p)).length;
-    return `<button type="button" class="menu-btn" data-t="${t.id}"><span class="t">Test ${t.id}</span><span class="s">${done?`${done} / 4 parts done`:"4 parts"}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
+    return `<button type="button" class="menu-btn${doneCls(done===4)}" data-t="${t.id}"><span class="t">Test ${t.id}</span><span class="s">${done?`${done} / 4 parts done`:"4 parts"}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
   bindBack(at({name:"week"}));
   $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go(at({name:"fceTest", t:+b.dataset.t})));
 }
@@ -1796,7 +1798,7 @@ function fceTest(){
   $app.innerHTML = `${header(null, "Tests")}
   <div class="unit-head"><h2>Test ${t.id}</h2></div>
   ${modeSwitch()}
-  <div class="menu">${[1,2,3,4].map(p=>`<button type="button" class="menu-btn" data-p="${p}"><span class="t">${PARTS[p].name}</span>
+  <div class="menu">${[1,2,3,4].map(p=>`<button type="button" class="menu-btn${doneCls(fceBest(t.id,p))}" data-p="${p}"><span class="t">${PARTS[p].name}</span>
     <span class="s">${fceBest(t.id,p) ? "best "+fceBest(t.id,p) : PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
   bindBack(at({name:"fceTests"})); bindMode(fceTest);
   $app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>startPart(t.id, +b.dataset.p, at({name:"fceTest", t:t.id})));
@@ -1805,7 +1807,7 @@ function fceParts(){
   $app.innerHTML = `${header(null, "B2 First")}
   <div class="unit-head"><h2>Parts</h2></div>
   ${modeSwitch()}
-  <div class="menu">${[1,2,3,4].map(p=>`<button type="button" class="menu-btn" data-p="${p}"><span class="t">${PARTS[p].name}</span><span class="s">${PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
+  <div class="menu">${[1,2,3,4].map(p=>{ const n = FCE.tests.filter(t=>fceBest(t.id,p)).length; return `<button type="button" class="menu-btn${doneCls(n===FCE.tests.length)}" data-p="${p}"><span class="t">${PARTS[p].name}</span><span class="s">${n?`${n} / ${FCE.tests.length} tests done`:PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
   bindBack(at({name:"week"})); bindMode(fceParts);
   $app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>go(at({name:"fcePartList", p:+b.dataset.p})));
 }
@@ -1813,7 +1815,7 @@ function fcePartList(){
   const p = view.p;
   $app.innerHTML = `${header(null, "Parts")}
   <div class="unit-head"><span class="label">${PARTS[p].what}</span><h2>${PARTS[p].name}</h2></div>
-  <div class="menu">${FCE.tests.map(t=>`<button type="button" class="menu-btn" data-t="${t.id}"><span class="t">Test ${t.id}${p<4?` · ${esc(t["p"+p].title)}`:""}</span>
+  <div class="menu">${FCE.tests.map(t=>`<button type="button" class="menu-btn${doneCls(fceBest(t.id,p))}" data-t="${t.id}"><span class="t">Test ${t.id}${p<4?` · ${esc(t["p"+p].title)}`:""}</span>
     <span class="s">${fceBest(t.id,p) ? "best "+fceBest(t.id,p) : ""}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
   bindBack(at({name:"fceParts"}));
   $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startPart(+b.dataset.t, p, at({name:"fcePartList", p})));
@@ -1825,7 +1827,7 @@ function fceTopics(){
   <p class="note">Choose a topic: first the explanation, then every exam question on it.</p>
   ${modeSwitch()}
   ${groups.map(g=>`<span class="label group-l">${g}</span><div class="menu">${w.grammar.filter(u=>u.group===g).map(u=>`
-    <button type="button" class="menu-btn" data-u="${u.id}"><span class="t">${esc(u.title)}</span><span class="s">${bestTag(`first:fce:g:${u.id}`)||u.items.length+" questions"}</span></button>`).join("")}</div>`).join("")}`;
+    <button type="button" class="menu-btn${doneCls(isDone(`first:fce:g:${u.id}`))}" data-u="${u.id}"><span class="t">${esc(u.title)}</span><span class="s">${bestTag(`first:fce:g:${u.id}`)||u.items.length+" questions"}</span></button>`).join("")}</div>`).join("")}`;
   bindBack(at({name:"week"})); bindMode(fceTopics);
   $app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>go(at({name:"explain", u:b.dataset.u})));
 }

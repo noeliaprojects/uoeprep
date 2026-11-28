@@ -664,3 +664,6 @@ html{scroll-padding-bottom:96px}
 .gap-pop{padding-top:12px}
 .pop-x{position:absolute;top:-14px;right:-12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--sheet);color:var(--ink);font-size:20px;line-height:1;font-weight:700;display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--line);padding:0}
 .pop-x:active{transform:translate(1px,1px);box-shadow:none}
+/* done: mint card with a tick, like Speaking Corner */
+.menu .menu-btn.done{background:var(--c3)}
+.menu-btn.done .t::after{content:" ✓";color:#2f7a4f;font-weight:700}
