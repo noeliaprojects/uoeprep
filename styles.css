@@ -1,3 +1,6 @@
+/* fonts served from this site (SIL Open Font License, see fonts/), so nothing is loaded from Google */
+@font-face{font-family:"Fredoka";src:url("fonts/fredoka.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fonts/nunito.woff2") format("woff2");font-weight:200 1000;font-display:swap}
 /* ─────────────────────────────────────────────
    UOEprep design: "Pegatinas" (sticker book), chosen 28 Nov 2026
    Fonts: Fredoka (headings), Nunito (text)
@@ -671,3 +674,21 @@ html{scroll-padding-bottom:96px}
 .pop .actions{width:100%;margin-top:6px}
 .pop-clue{margin-top:10px;border-top:1.5px dashed var(--line);padding-top:8px}
 .pop-clue .clue{margin:0 0 6px}
+
+/* privacy */
+.foot-link{display:block;margin:28px auto 8px;background:none;border:0;color:var(--pencil);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
+.privacy h3{margin:22px 0 6px;font-size:19px}
+.privacy p,.privacy li{font-size:16px}
+.privacy ul{padding-left:20px;margin:6px 0}
+.privacy .es{margin-top:30px;padding-top:6px;border-top:1.5px dashed var(--line)}
+.btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+
+/* share */
+.share-btn{margin-top:18px}
+.qr{display:grid;place-items:center;margin:14px 0 6px}
+.qr img{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:3px 3px 0 var(--line);width:220px;height:220px}
+.share-url{text-align:center;font-weight:700;word-break:break-all;user-select:all;-webkit-user-select:all}
+.share-msg{text-align:center;min-height:1.5em;margin:6px 0}
+.share-h{margin:18px 0 6px;font-size:19px}
+.note-s{font-size:14px;color:var(--pencil)}
+.share-act{justify-content:center}

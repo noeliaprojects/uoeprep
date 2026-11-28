@@ -74,7 +74,7 @@ function exHTML(ex){ return esc(ex).replace(/\{([^}]+)\}/, "<b>$1</b>"); }
 let view = {name:"exams"};
 function go(v){ view = v; render(); window.scrollTo(0,0); }
 const TAB_OF = {exams:"learn", weeks:"learn", week:"learn", grammar:"learn", explainList:"learn", explain:"learn", exerciseList:"learn", vocab:"learn", flash:"learn", fceTests:"learn", fceTest:"learn", fceParts:"learn", fcePartList:"learn",
-  pet:"pet", shop:"pet", myPets:"pet", places:"pet", postcards:"pet", postcardView:"pet", photos:"pet", games:"games"};
+  pet:"pet", shop:"pet", myPets:"pet", places:"pet", postcards:"pet", postcardView:"pet", photos:"pet", games:"games", privacy:"learn", share:"learn"};
 const TAB_IC = {
   learn:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>`,
   pet:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="4.5"/><circle cx="5.5" cy="9" r="2"/><circle cx="18.5" cy="9" r="2"/><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/></svg>`,
@@ -100,7 +100,7 @@ function tabBar(){
 }
 function render(){
   tabBar();
-  ({exams, weeks, week:weekView, grammar, explainList, explain, exerciseList, vocab, practice, result, pet, shop, myPets, flash, study, ftest, places, games, wsearch, hangman, anagram, memory, timer, scratch, photos, postcards, postcardView, fceTests, fceTest, fceParts, fcePartList, fcePart})[view.name]();
+  ({exams, weeks, week:weekView, grammar, explainList, explain, exerciseList, vocab, practice, result, pet, shop, myPets, flash, study, ftest, places, games, wsearch, hangman, anagram, memory, timer, scratch, photos, postcards, postcardView, fceTests, fceTest, fceParts, fcePartList, fcePart, privacy, share})[view.name]();
 }
 function header(backTo, crumb){
   return `<div class="top"><button type="button" class="back" id="back">← Back</button><span class="topr">${crumb?`<span class="label crumb">${esc(crumb)}</span>`:""}${coinBadge()}</span></div>`;
@@ -128,10 +128,90 @@ function exams(){
     return `<button type="button" class="menu-btn" data-exam="${x.id}" ${ok?"":"disabled"}>
       <span class="t">${esc(x.name)}</span>${ok?'<span class="arr" aria-hidden="true">→</span>':'<span class="soon">Coming soon</span>'}</button>`;
   }).join("")}</div>
-  ${installHTML()}`;
+  ${installHTML()}
+  <button type="button" class="menu-btn share-btn" id="sharebtn"><span class="t">Share the app</span><span class="s">QR code and link for friends</span><span class="arr" aria-hidden="true">→</span></button>
+  <button type="button" class="foot-link" id="privacy">Privacy: what this app saves</button>`;
+  document.getElementById("privacy").onclick=()=>go({name:"privacy"});
+  document.getElementById("sharebtn").onclick=()=>go({name:"share"});
   $app.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>go(b.dataset.exam==="first" ? {name:"week", exam:"first", week:"fce"} : {name:"weeks", exam:b.dataset.exam}));
   document.getElementById("petrow").onclick=()=>go({name:"pet"});
   bindInstall();
+}
+
+/* ── share the app: QR code, the phone's share menu, or copy the link ── */
+const APP_URL = "https://noeliaprojects.github.io/uoeprep/";
+function share(){
+  $app.innerHTML = `
+  ${header(null, "Share")}
+  <div class="unit-head"><h2>Share the app</h2></div>
+  <p>Friends can scan this code with their phone camera to open UOEprep. It's free and works in any browser.</p>
+  <div class="qr"><img src="icons/qr.svg" width="220" height="220" alt="QR code for ${APP_URL}"></div>
+  <p class="share-url" translate="no">${APP_URL}</p>
+  <div class="actions share-act">
+    ${navigator.share ? `<button type="button" class="btn" id="sh">Send the link</button>` : ""}
+    <button type="button" class="btn ${navigator.share?"ghost":""}" id="cp">Copy the link</button>
+  </div>
+  <p aria-live="polite" class="share-msg" id="shm"></p>
+  <h3 class="share-h">To install it</h3>
+  <p>Open the link, then choose <b>Install app</b> or <b>Add to Home screen</b> in the browser menu. On an iPhone, tap <b>Share</b> and then <b>Add to Home Screen</b>.</p>
+  <p class="note-s">Each person's progress stays on their own phone. Sharing the app doesn't share your coins, pets or scores.</p>`;
+  bindBack({name:"exams"});
+  const msg = t => { document.getElementById("shm").textContent = t; };
+  const sh = document.getElementById("sh");
+  if(sh) sh.onclick = async () => { try{ await navigator.share({title:"UOEprep", text:"Practise Use of English with UOEprep", url:APP_URL}); }catch(e){} };
+  document.getElementById("cp").onclick = async () => {
+    try{ await navigator.clipboard.writeText(APP_URL); msg("Link copied."); }
+    catch(e){ msg("Couldn't copy. Press and hold the link above to copy it."); }
+  };
+}
+
+/* ── privacy note ── */
+function privacy(){
+  $app.innerHTML = `
+  ${header(null, "Privacy")}
+  <div class="unit-head"><h2>What this app saves</h2></div>
+  <div class="privacy">
+    <p>UOEprep has no accounts. You don't give your name, your email or a password, and there are no ads.</p>
+    <h3>What it keeps</h3>
+    <ul>
+      <li>your scores and which tests and parts you have done</li>
+      <li>answers in a part you saved to finish later</li>
+      <li>your flashcards, coins, streak and the days you practised</li>
+      <li>your pets, the names you gave them, your places, postcards, prizes and scratch cards</li>
+      <li>your settings, like Easy version or Exam-like</li>
+    </ul>
+    <h3>Where</h3>
+    <p>Only on this phone or computer, inside the browser. Nothing is sent to a server, and your teacher can't see it either. There is no tracking and no cookies.</p>
+    <p>The app is hosted on GitHub Pages. Like any website, GitHub can keep technical records of visits, such as your IP address. You can read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>. The fonts are on this site too, so the app doesn't load anything from Google.</p>
+    <p>Please don't use your real name or anything personal when you name a pet.</p>
+    <h3>Changing phone or deleting</h3>
+    <p>Your progress stays on this device. It doesn't move to a new phone. If you uninstall the app or clear the browser's data for this site, it's deleted. You can also delete it all here:</p>
+    <button type="button" class="btn danger wide" id="wipe">Delete all my data</button>
+    <div class="es" lang="es">
+      <h3>En castellano</h3>
+      <p>UOEprep no tiene cuentas: no pide nombre, correo ni contraseña, y no tiene anuncios.</p>
+      <p>Guarda tus notas, los tests y partes que has hecho, lo que dejaste a medias, las flashcards, las monedas, la racha, tus mascotas con sus nombres, los lugares, postales, premios y rascas, y si usas Easy version o Exam-like.</p>
+      <p>Todo se queda en este móvil u ordenador, dentro del navegador. No se envía a ningún servidor y tu profesora tampoco lo ve. No hay seguimiento ni cookies. La app está alojada en GitHub Pages, que como cualquier web puede guardar datos técnicos de las visitas, como la dirección IP. Las fuentes están en la propia web, así que no se carga nada de Google.</p>
+      <p>No pongas tu nombre real ni datos personales al llamar a una mascota. El progreso no pasa a otro móvil. Si desinstalas la app o borras los datos del navegador para esta web, se borra. También puedes borrarlo todo con el botón de arriba.</p>
+    </div>
+  </div>`;
+  bindBack({name:"exams"});
+  document.getElementById("wipe").onclick = () => {
+    const box = document.createElement("div");
+    box.className = "pop-wrap";
+    box.innerHTML = `<div class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+      <button type="button" class="pop-x" id="pop-x" aria-label="Cancel">×</button>
+      <h3 id="pop-t">Delete everything?</h3>
+      <p>Your coins, pets, scores and saved answers will be gone. You can't undo this.</p>
+      <div class="actions"><button type="button" class="btn ghost" id="pop-no">Cancel</button><button type="button" class="btn danger" id="pop-yes">Delete</button></div>
+    </div>`;
+    document.body.appendChild(box);
+    const close = () => box.remove();
+    box.querySelector("#pop-x").onclick = close; box.querySelector("#pop-no").onclick = close;
+    box.onclick = e => { if(e.target===box) close(); };
+    box.querySelector("#pop-yes").onclick = () => { try{ localStorage.removeItem(STORE); }catch(e){} location.reload(); };
+    box.querySelector("#pop-no").focus();
+  };
 }
 
 /* ── pet area ── */
