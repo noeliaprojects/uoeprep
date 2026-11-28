@@ -89,7 +89,7 @@ function tabBar(){
   const a = activePet(), cur = t => t===tab ? ' aria-current="page"' : "";
   bar.innerHTML = `<div class="in">
     <button type="button" class="tab" data-tab-go="learn"${cur("learn")}><span class="ic">${TAB_IC.learn}</span><span class="nm">Learn</span></button>
-    <button type="button" class="tab" data-tab-go="pet"${cur("pet")}><span class="ic">${a?`<span class="tab-pet" aria-hidden="true">${a.pet.e}</span>`:TAB_IC.pet}</span><span class="nm">${a?esc(a.name):"Pet"}</span></button>
+    <button type="button" class="tab" data-tab-go="pet"${cur("pet")}><span class="ic">${a?`<span class="tab-pet" aria-hidden="true">${a.pet.e}</span>`:TAB_IC.pet}${state.tickets>0?`<span class="dot" aria-label="Scratch card waiting"></span>`:""}</span><span class="nm">${a?esc(a.name):"Pet"}</span></button>
     <button type="button" class="tab" data-tab-go="games"${cur("games")}><span class="ic">${TAB_IC.games}</span><span class="nm">Games</span></button></div>`;
   bar.querySelectorAll("[data-tab-go]").forEach(b=>b.onclick=()=>{
     const t = b.dataset.tabGo;
@@ -118,9 +118,9 @@ function exams(){
   const ap = activePet(), st = streak();
   $app.innerHTML = `
   <button type="button" class="hello" id="petrow">
-    <span class="av" aria-hidden="true">${ap?ap.pet.e:"🥚"}</span>
+    <span class="av" aria-hidden="true">${ap?ap.pet.e:"🥚"}${state.tickets>0?`<span class="dot"></span>`:""}</span>
     <span class="hi">${ap?`Hi! ${esc(ap.name)} is<br>waiting for you`:"Get your<br>free pet!"}</span>
-    <span class="chips2">${st?`<span class="pill" aria-label="${st} days in a row">🔥 ${st}</span>`:""}${state.tickets>0?`<span class="pill" aria-label="Scratch card waiting">🎟️ ${state.tickets}</span>`:""}<span class="pill gold" aria-label="${state.coins} coins">🪙 ${state.coins}</span></span>
+    <span class="chips2">${st?`<span class="pill" aria-label="${st} days in a row">🔥 ${st}</span>`:""}<span class="pill gold" aria-label="${state.coins} coins">🪙 ${state.coins}</span></span>
   </button>
   <div class="top"><div class="brand"><span class="label">Use of English</span><h1>Choose your exam</h1></div></div>
   <div class="menu">${EXAMS.map(x=>{
@@ -176,7 +176,7 @@ function pet(){
     {id:"pcb", t:"My postcards", s:`${new Set((state.postcards||[]).map(c=>c.id)).size} / ${POSTCARDS.length}`}
   ]
    .concat(state.photos.length?[{id:"photosb", t:"My photos", s:`${state.photos.length}`}]:[]))}
-  <p class="note" style="margin-top:20px">Get ${GOAL} right answers a day. Every ${TICKET_EVERY} days in a row, you win a scratch card.</p>`;
+`;
   bindBack({name:"exams"});
   if(view.rename){
     const inp = document.getElementById("pname"); inp.focus(); inp.select();
@@ -354,30 +354,19 @@ function vocab(){
   $app.innerHTML = `
   ${header(null, weekName(week()))}
   <div class="unit-head"><h2>${VOCAB[view.k]}</h2></div>
-  <button type="button" class="big" id="drill"><span class="t">Exercises</span>
-    <span class="s">${Math.min(VOCAB_SIZE, vocabItems(sec).length)} questions, different each time${state.best[key]!==undefined?` · best ${Math.round(state.best[key]*100)}%`:""}</span></button>
-  ${view.exam==="first" ? `<button type="button" class="big" id="examq" style="margin-top:12px"><span class="t">Exam questions</span>
-    <span class="s">${fceTermItems(sec.entries.map(e=>e.term)).length} questions from the tests with these ${VOCAB[view.k].toLowerCase()}</span></button>` : ""}
+  <button type="button" class="big" id="drill"><span class="t">Practise</span>
+    <span class="s">${view.exam==="first" ? "Sentences and exam questions with all of them" : `${Math.min(VOCAB_SIZE, vocabItems(sec).length)} questions, different each time`}${state.best[key]!==undefined?` · best ${Math.round(state.best[key]*100)}%`:""}</span></button>
   <div class="list" style="margin-top:16px">${sec.entries.slice().sort((x,y)=>x.term.replace(/^(be|the) /,"").localeCompare(y.term.replace(/^(be|the) /,""))).map(e=>{
-    const nq = view.exam==="first" ? fceTermItems([e.term]).length : 0;
     return `
     <div class="entry">
-      <div class="et"><b>${esc(e.term)}</b>${view.exam==="first"?`<button type="button" class="chip mini" data-term="${esc(e.term)}">Practise${nq?` · ${nq} in tests`:""}</button>`:""}</div>
+      <div class="et"><b>${esc(e.term)}</b></div>
       <div class="em">${esc(e.m)}</div>
       <div class="ex">${exHTML(e.ex)}</div>
     </div>`;}).join("")}</div>`;
   bindBack(at({name:"week"}));
   readReward(`voc:${view.exam}:${view.week}:${view.k}`);
-  if(view.exam==="first"){
-    const k = view.k, back = at({name:"vocab", k});
-    document.getElementById("examq").onclick=()=>startSession({key:`first:fce:${k}:exam`, title:`${VOCAB[k]} in the tests`, back, items:shuffle(fceTermItems(sec.entries.map(e=>e.term)))});
-    $app.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{
-      const e = sec.entries.find(x=>x.term===b.dataset.term);
-      const own = vocabItems({entries:[e], items:sec.items.filter(it=>it.o[0]===e.term)});
-      startSession({key:`first:fce:${k}:${e.term}`, title:e.term, back, items:shuffle(own.concat(fceTermItems([e.term])))});
-    });
-  }
-  document.getElementById("drill").onclick=()=>startSession({key, title:VOCAB[view.k], back:at({name:"vocab", k:view.k}), vocabK:view.k, items:vocabSession(sec)});
+  document.getElementById("drill").onclick=()=>startSession({key, title:VOCAB[view.k], back:at({name:"vocab", k:view.k}), vocabK:view.k,
+    items: view.exam==="first" ? shuffle(vocabSession(sec).concat(fceTermItems(sec.entries.map(e=>e.term)))) : vocabSession(sec)});
 }
 
 /* ── flashcards ── */
@@ -583,6 +572,7 @@ function practice(){
   ${it.pre?`<p class="pre">${it.pre}</p>`:""}
   <p class="q">${q}</p>
   ${body}
+  ${it.clues && !it.done ? `<div class="clues">${clueBox(it.clues, it.cl||0)}</div>` : ""}
   <div aria-live="polite">${fb}</div>
   ${it.done ? `<div class="next"><button type="button" class="btn" id="next">Next</button></div>`:""}`;
 
@@ -604,6 +594,8 @@ function practice(){
       settle(it, it.correct); practice();
     };
   }
+  const clb = $app.querySelector(".clues .clue-btn"); if(clb) clb.onclick=()=>{ it.cl = (it.cl||0)+1; practice(); };
+  $app.querySelectorAll(".clues [data-cw]").forEach(c=>c.onclick=()=>{ const inp = document.getElementById("ans"); inp.value = c.dataset.cw; document.getElementById("wf").requestSubmit(); });
   const nx = document.getElementById("next");
   if(nx){ nx.onclick = nextItem; nx.focus({preventScroll:true}); }
   v.tick = false;
@@ -657,7 +649,8 @@ function result(){
   document.getElementById("again").onclick=()=>{
     view = {exam:s.exam, week:s.week};
     if(s.petQuiz){ startPetQuiz(); return; }
-    const items = s.vocabK ? vocabSession(week()[s.vocabK]) : shuffle(s.src.map(({uid,need,missed,...it})=>it));
+    const vs = s.vocabK ? week()[s.vocabK] : null;
+    const items = vs ? (s.exam==="first" ? shuffle(vocabSession(vs).concat(fceTermItems(vs.entries.map(e=>e.term)))) : vocabSession(vs)) : shuffle(s.src.map(({uid,need,missed,...it})=>it));
     startSession({key:s.key, title:s.title, back:s.back, showTopic:s.showTopic, rules:s.rules, vocabK:s.vocabK, items});
   };
   const r = document.getElementById("rules");
@@ -666,7 +659,7 @@ function result(){
 
 /* ── daily goal, streak, scratch cards ── */
 const GOAL = 10;                 // right answers in a day, not in a row
-const TICKET_EVERY = 3;          // a scratch card every 3 days in a row
+const TICKET_EVERY = 2;          // a scratch card every 2 days in a row with some practice or games
 const GAME_CAP = 120;            // most coins a day from games
 const PRIZE_PHOTOS = [];         // e.g. ["prizes/sunset.jpg", …]: teacher's photos
 const dayKey = (d=new Date()) => d.toLocaleDateString("en-CA");
@@ -684,13 +677,22 @@ function countDay(n){
   state.days[k] = before + n;
   if(before < GOAL && state.days[k] >= GOAL){
     const s = streak();
-    let ticket = false;
-    if(s % TICKET_EVERY === 0 && state.lastTicket !== k){ state.tickets = (state.tickets||0) + 1; state.lastTicket = k; ticket = true; }
     save();
-    setTimeout(()=>celebrate(s, ticket), 350);
+    setTimeout(()=>celebrate(s), 350);
   }
+  markActive();
 }
-function celebrate(s, ticket){
+/* any practice or game counts as an active day; every 2 active days in a row a scratch card arrives quietly */
+function markActive(){
+  const k = dayKey(); state.act = state.act || {};
+  if(state.act[k]) return;
+  state.act[k] = true;
+  let run = 0; const d = new Date();
+  while(state.act[dayKey(d)]){ run++; d.setDate(d.getDate()-1); }
+  if(run >= TICKET_EVERY && run % TICKET_EVERY === 0 && state.lastTicket !== k){ state.tickets = (state.tickets||0) + 1; state.lastTicket = k; }
+  save(); tabBar();
+}
+function celebrate(s){
   const a = activePet();
   const box = document.createElement("div");
   box.className = "pop-wrap";
@@ -699,15 +701,12 @@ function celebrate(s, ticket){
     <div class="pop-flame">🔥 <b>${s}</b></div>
     <h3 id="pop-t">${s===1 ? "1 day in a row!" : `${s} days in a row!`}</h3>
     <p>${a ? `${esc(a.name)} is proud of you. ` : ""}You reached today's goal.</p>
-    ${ticket ? `<p class="pop-ticket">🎟️ You won a scratch card!</p>` : `<p class="pop-sub">${TICKET_EVERY - (s % TICKET_EVERY)} more ${TICKET_EVERY - (s % TICKET_EVERY)===1?"day":"days"} for a scratch card.</p>`}
-    <button type="button" class="btn" id="pop-ok">${ticket ? "Scratch it later" : "Great!"}</button>
-    ${ticket ? `<button type="button" class="btn amber-btn" id="pop-go">Scratch now</button>` : ""}
+    <button type="button" class="btn" id="pop-ok">Great!</button>
   </div>`;
   document.body.appendChild(box);
   const close = () => box.remove();
   box.querySelector("#pop-ok").onclick = close;
   box.onclick = e => { if(e.target===box) close(); };
-  const g = box.querySelector("#pop-go"); if(g) g.onclick = () => { close(); go({name:"scratch"}); };
   box.querySelector("#pop-ok").focus();
 }
 
@@ -915,7 +914,7 @@ const lettersOf = t => t.toUpperCase().replace(/[^A-Z]/g,"");
 function giveGameCoins(n){
   const d = dayKey(); if(state.gc.d!==d) state.gc = {d, n:0};
   const g = Math.max(0, Math.min(n*2, GAME_CAP - state.gc.n));
-  state.gc.n += g; state.coins += g; save();
+  state.gc.n += g; state.coins += g; save(); markActive();
   return {got:g, capped:g<n};
 }
 function coinsLine(r){
@@ -936,7 +935,7 @@ function games(){
     {id:"g4", t:"Memory", s:"match the pairs"},
     {id:"g5", t:"60 seconds", s:state.best60?`best: ${state.best60}`:"as many as you can"}
   ]) : `<p class="note">The games open when there's more vocabulary in your classes.</p>`}
-  <p class="note" style="margin-top:20px">Words from all your classes and from B2 First. You can win up to ${GAME_CAP} coins a day with games.</p>`;
+`;
   bindBack({name:"pet"});
   document.getElementById("g0").onclick=()=>{ if(petPool().length>=4) startPetQuiz(); };
   if(!ok) return;
@@ -1418,6 +1417,7 @@ function bindFlips(){
 }
 /* scratch button, or why there isn't one yet */
 function scratchBox(){
+  if(!(state.tickets>0)) return "";
   if(state.tickets>0) return `<button type="button" class="menu-btn scratch-btn" id="scr"><span class="t">🎟️ Scratch card</span><span class="s">${state.tickets} waiting</span><span class="arr" aria-hidden="true">→</span></button>`;
   const today = todayCount(), s = streak(), plural = (n,w) => `${n} ${w}${n===1?"":"s"}`;
   let why;
@@ -1639,9 +1639,9 @@ const FCE_TAG = {causative:"passive", "wf-verb":"wf-adv"};
 const topicOf = t => FCE_TAG[t] || t;
 const PARTS = {
   1:{name:"Part 1", what:"Multiple-choice cloze", task:"Choose the answer that best fits each gap."},
-  2:{name:"Part 2", what:"Open cloze", task:"Write ONE word in each gap.", easy:"Choose the word that fits each gap."},
-  3:{name:"Part 3", what:"Word formation", task:"Use the word in capitals to form a word that fits each gap.", easy:"Choose the form of the word in capitals that fits each gap."},
-  4:{name:"Part 4", what:"Key word transformation", task:"Complete the second sentence so that it means the same as the first. Use the word given and write 2 to 5 words.", easy:"Choose the words that complete the second sentence with the same meaning."}
+  2:{name:"Part 2", what:"Open cloze", task:"Write ONE word in each gap.", easy:"Write ONE word in each gap. Tap a gap to see a clue."},
+  3:{name:"Part 3", what:"Word formation", task:"Use the word in capitals to form a word that fits each gap.", easy:"Use the word in capitals to form a word that fits each gap. Tap a gap to see clues."},
+  4:{name:"Part 4", what:"Key word transformation", task:"Complete the second sentence so that it means the same as the first. Use the word given and write 2 to 5 words.", easy:"Complete the second sentence so that it means the same as the first. Use the word given and write 2 to 5 words. Use the clue if you need help."}
 };
 const fceMode = () => state.fceMode || "exam";
 /* a gap is marked right when it matches any accepted answer, ignoring case, extra spaces,
@@ -1671,7 +1671,7 @@ function fceItems(filter){
         const tp = TP(g.t), src = `Test ${t.id} · Part ${p}`;
         const base = {q:sentenceOf(P.text, ix+1, P.gaps), h:tp?tp.h:"Read the whole sentence.", e:`${g.e} <span class="src">${src}</span>`, topic:tp?tp.title:""};
         if(p===3) base.pre = `Word: <b class="kw">${esc(g.w)}</b>`;
-        out.push(p===1 || easy ? Object.assign(base,{type:"mc", o:g.o}) : Object.assign(base,{type:"open", a:g.a, ph:p===3?"the new word":"one word"}));
+        out.push(p===1 ? Object.assign(base,{type:"mc", o:g.o}) : Object.assign(base,{type:"open", a:g.a, ph:p===3?"the new word":"one word", clues: easy ? cluesFor(p, g) : null}));
       });
     });
     t.p4.forEach(q=>{ if(filter(q)) out.push(p4Item(q, `Test ${t.id} · Part 4`, easy)); });
@@ -1682,14 +1682,54 @@ function fceItems(filter){
     if(q.kind===4){ out.push(p4Item(q, "Extra practice", easy)); return; }
     const tp = TP(q.t), base = {q:q.q, h:tp?tp.h:"Read the whole sentence.", e:`${q.e} <span class="src">Extra practice · Part ${q.kind} style</span>`, topic:tp?tp.title:""};
     if(q.kind===3) base.pre = `Word: <b class="kw">${esc(q.w)}</b>`;
-    out.push(q.kind===1 || easy ? Object.assign(base,{type:"mc", o:q.o}) : Object.assign(base,{type:"open", a:q.a, ph:q.kind===3?"the new word":"one word"}));
+    out.push(q.kind===1 ? Object.assign(base,{type:"mc", o:q.o}) : Object.assign(base,{type:"open", a:q.a, ph:q.kind===3?"the new word":"one word", clues: easy ? cluesFor(q.kind, q) : null}));
   });
   return out;
 }
 function p4Item(q, src, easy){
   const tp = FCE.topics.find(t=>t.id===topicOf(q.t));
   const base = {q:q.s2, pre:`${esc(q.s1)}<br><b class="kw">${esc(q.k)}</b>`, h:tp?tp.h:"Use the word given.", e:`${q.e} <span class="src">${src}</span>`, topic:tp?tp.title:""};
-  return easy ? Object.assign(base,{type:"mc", o:q.o}) : Object.assign(base,{type:"open", a:q.a, multi:true, ph:"2 to 5 words"});
+  return Object.assign(base,{type:"open", a:q.a, multi:true, ph:"2 to 5 words", clues: easy ? cluesFor(4, q) : null});
+}
+
+
+/* ── clues for the easy version (Parts 2-4): no options, just help ── */
+const P2_TYPE = {};
+[["the a an","an article"],["their its his her our my","a possessive"],["which that who whom whose where when what how","a relative or question word"],
+ ["so but yet although though while whilst whereas however nevertheless nonetheless still even","a linking word"],["if whether unless","a conjunction"],
+ ["of at on in by for with without about over around round except between from upon","a preposition"],
+ ["had have has been be being would could should must will was were did do can't cannot couldn't","an auxiliary or modal verb"],
+ ["there it","'it' or 'there'"],["not","a negative word"],["more most than as","a word for comparing"],
+ ["few little much many each every neither none some several all any","a quantifier"],["herself himself myself themselves","a reflexive pronoun"],
+ ["enough too","a word of degree (too / enough)"],["just already ever only far","an adverb"],["taking spending listening closing going getting living opening shutting","a verb in -ing"],
+ ["tidy clean","a verb"]].forEach(([ws,lab])=>ws.split(" ").forEach(w=>P2_TYPE[w]=lab));
+const NOUNISH = /(ment|ness|ity|tion|sion|ance|ence|ship|ism|age|ery|ers?|ors?|ists?|ths?|cy|ure)$/;
+function posP3(a, t){
+  if(/ly$/.test(a) && a!=="family") return "an adverb";
+  if(t==="wf-noun" || (t==="wf-neg" && NOUNISH.test(a))) return /[^s]s$/.test(a) ? "a noun (plural)" : "a noun";
+  if(t==="wf-adj") return "an adjective";
+  if(t==="wf-adv" || t==="wf-verb" || ["misunderstood","disagree"].includes(a)) return "a verb";
+  return "an adjective";
+}
+function cluesFor(kind, g){
+  const tp = FCE.topics.find(x=>x.id===topicOf(g.t)) || {title:"", h:""};
+  if(kind===2){
+    const w = P2_TYPE[g.a[0]] ? `You need <b>${P2_TYPE[g.a[0]]}</b>.` : `You need a word that is part of a fixed phrase.`;
+    return [{html:`${w}<br><span class="clue-t">${esc(tp.title)}</span> ${esc(tp.h)}`}];
+  }
+  if(kind===3){
+    const forms = (FCE.fam[g.w] || []).slice().sort();
+    return [{html:`You need <b>${posP3(g.a[0], g.t)}</b>.`}, {forms}];
+  }
+  const pats = [...g.e.matchAll(/<b>([^<]*\+[^<]*)<\/b>/g)].map(m=>m[1]);
+  return [{html:`<span class="clue-t">${esc(tp.title)}</span>${pats.length ? `Use: <b>${pats.join(" · ")}</b>` : esc(tp.h)}`}];
+}
+function clueBox(clues, shown, idx){
+  const parts = clues.slice(0, shown).map(c => c.forms
+    ? `<div class="chips forms">${c.forms.map(f=>`<button type="button" class="chip" data-cw="${esc(f)}"${idx!=null?` data-ci="${idx}"`:""}>${esc(f)}</button>`).join("")}</div>`
+    : `<p class="clue">${c.html}</p>`).join("");
+  const more = shown < clues.length ? `<button type="button" class="clue-btn"${idx!=null?` data-cl="${idx}"`:""}>${shown ? (clues[shown].forms ? "Show all the forms" : "Another clue") : "💡 Clue"}</button>` : "";
+  return parts + more;
 }
 
 let FCE_W = null;
@@ -1790,56 +1830,53 @@ function fceTopics(){
 
 /* one part of a test, done like the real exam */
 function startPart(id, p, back){
-  const t = FCE.tests.find(x=>x.id===id), easy = fceMode()==="easy" || p===1;
+  const t = FCE.tests.find(x=>x.id===id), easy = fceMode()==="easy";
   const qs = p===4 ? t.p4 : t["p"+p].gaps;
-  go(at({name:"fcePart", id, p, back, easy, round:0, earned:0, first:0,
-    gaps: qs.map(g=>({g, opts: easy ? shuffle(g.o.map((o,ix)=>({t:o, ok:ix===0}))) : null, sel:null, typed:"", status:null}))}));
+  go(at({name:"fcePart", id, p, back, easy, round:0, earned:0, first:0, open:null,
+    gaps: qs.map(g=>({g, opts: p===1 ? shuffle(g.o.map((o,ix)=>({t:o, ok:ix===0}))) : null, clues: easy && p>1 ? cluesFor(p, g) : null, cl:0, sel:null, typed:"", status:null}))}));
 }
 function fcePart(){
-  const v = view, t = FCE.tests.find(x=>x.id===v.id), p = v.p, P = p<4 ? t["p"+p] : null;
+  const v = view, t = FCE.tests.find(x=>x.id===v.id), p = v.p, P = p<4 ? t["p"+p] : null, choose = p===1;
   const finished = v.round===2 || (v.round===1 && v.gaps.every(x=>x.status==="ok"));
-  const shown = x => v.easy ? (x.sel!==null ? x.opts[x.sel].t : "") : x.typed;
-  const answerOf = x => v.easy ? x.opts.find(o=>o.ok).t : x.g.a[0];
-  const field = (x, ix) => {
-    const lock = x.status==="ok" || finished;
-    if(v.easy) return `<div class="chips">${x.opts.map((o,oi)=>{
-      let cls = "chip";
-      if(x.status && x.sel===oi) cls += x.status==="ok" ? " ok" : " bad";
-      if(finished && o.ok) cls = "chip ok";
-      return `<button type="button" class="${cls}" data-g="${ix}" data-o="${oi}" aria-pressed="${x.sel===oi}" ${lock?"disabled":""}>${esc(o.t)}</button>`;}).join("")}</div>`;
-    const cls = x.status ? (x.status==="ok" ? "right" : "wrong") : "";
-    return `<input class="fce-in ${cls}" data-in="${ix}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-      aria-label="Answer ${ix+1}" placeholder="${p===4?"2 to 5 words":p===3?"new word":"one word"}" value="${esc(x.typed)}" ${lock?"disabled":""}>`;
-  };
-  const exp = x => finished ? `<p class="explain">${x.status==="ok"?"":`<b>Answer: ${esc(v.easy?answerOf(x):x.g.a.slice(0,3).join(" / "))}</b> · `}${x.g.e}</p>` : "";
+  const shown = x => choose ? (x.sel!==null ? x.opts[x.sel].t : "") : x.typed;
+  const answerOf = x => choose ? x.opts.find(o=>o.ok).t : x.g.a[0];
+  const exp = x => finished ? `<p class="explain">${x.status==="ok"?"":`<b>Answer: ${esc(choose?answerOf(x):x.g.a.slice(0,3).join(" / "))}</b> · `}${x.g.e}</p>` : "";
+  const inputAttrs = (ix, lock) => `data-in="${ix}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(v.gaps[ix].typed)}" ${lock?"disabled":""}`;
   let body;
   if(p<4){
-    /* the gaps live in the text: tap one to see its options, or type straight into it */
+    /* the gaps live in the text: tap one to see its options or clues, or type straight into it */
     const text = esc(P.text).replace(/\[(\d)\]/g, (m,n)=>{
       const ix = n-1, x = v.gaps[ix], st = x.status ? " "+x.status : "", wd = shown(x), lock = x.status==="ok" || finished;
       const stem = p===3 ? `<span class="stem">${esc(x.g.w)}</span>` : "";
-      if(v.easy) return `<button type="button" class="pgap pick${st}${v.open===ix?" active":""}" data-pick="${ix}" ${lock?"disabled":""} aria-label="Gap ${n}${wd?": "+esc(wd):""}"><span class="num">${n}</span>${wd?esc(wd):"&nbsp;"}</button>${stem}`;
-      return `<span class="pgap ingap${st}"><span class="num">${n}</span><input class="gin" data-in="${ix}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap ${n}" value="${esc(x.typed)}" ${lock?"disabled":""}></span>${stem}`;
+      if(choose) return `<button type="button" class="pgap pick${st}${v.open===ix?" active":""}" data-pick="${ix}" ${lock?"disabled":""} aria-label="Gap ${n}${wd?": "+esc(wd):""}"><span class="num">${n}</span>${wd?esc(wd):"&nbsp;"}</button>${stem}`;
+      return `<span class="pgap ingap${st}"><span class="num">${n}</span><input class="gin" aria-label="Gap ${n}" ${inputAttrs(ix, lock)}></span>${stem}`;
     });
-    const pop = v.easy && v.open!=null && !finished ? (()=>{ const x = v.gaps[v.open];
-      return `<div class="gap-pop" id="gpop" role="dialog" aria-label="Options for gap ${v.open+1}">${p===3?`<span class="kw">${esc(x.g.w)}</span>`:""}<div class="chips">${x.opts.map((o,oi)=>
-        `<button type="button" class="chip" data-g="${v.open}" data-o="${oi}" aria-pressed="${x.sel===oi}">${esc(o.t)}</button>`).join("")}</div></div>`; })() : "";
+    let pop = "";
+    if(v.open!=null && !finished){
+      const x = v.gaps[v.open];
+      pop = choose
+        ? `<div class="gap-pop" id="gpop" role="dialog" aria-label="Options for gap ${v.open+1}"><div class="chips">${x.opts.map((o,oi)=>
+            `<button type="button" class="chip" data-g="${v.open}" data-o="${oi}" aria-pressed="${x.sel===oi}">${esc(o.t)}</button>`).join("")}</div></div>`
+        : "";
+    }
     body = `<div class="passage" id="psg"><h3>${esc(P.title)}</h3>${text}${pop}</div>
       ${finished ? v.gaps.map((x,ix)=>`<div class="gapline"><span class="gn">${ix+1}</span><div>${p===3?`<span class="kw">${esc(x.g.w)}</span> `:""}<b>${esc(shown(x)||"—")}</b>${exp(x)}</div></div>`).join("") : ""}`;
   } else {
-    body = v.gaps.map((x,ix)=>`<div class="kwt"><span class="gn">${ix+1}</span><div class="kwt-b">
+    body = v.gaps.map((x,ix)=>{ const lock = x.status==="ok" || finished;
+      return `<div class="kwt"><span class="gn">${ix+1}</span><div class="kwt-b">
       <p class="s1">${esc(x.g.s1)}</p><p class="kwd"><b class="kw">${esc(x.g.k)}</b></p>
       <p class="s2">${esc(x.g.s2).replace("___",`<span class="gap ${x.status||""}">${shown(x)?esc(shown(x)):"&nbsp;"}</span>`)}</p>
-      ${field(x,ix)}${exp(x)}</div></div>`).join("");
+      <input class="fce-in ${x.status?(x.status==="ok"?"right":"wrong"):""}" aria-label="Answer ${ix+1}" placeholder="2 to 5 words" ${inputAttrs(ix, lock)}>
+      ${x.clues && !lock ? `<div class="clues">${clueBox(x.clues, x.cl, ix)}</div>` : ""}${exp(x)}</div></div>`; }).join("");
   }
   const n = v.gaps.length, okNow = v.gaps.filter(x=>x.status==="ok").length;
   let fb = "";
   if(v.round===1 && !finished) fb = `<div class="fb hint"><span class="k">${okNow} of ${n} correct</span>Try the ones in red again.</div>`;
   if(finished) fb = `<div class="fb ${v.first>=n-1?"ok":"bad"}"><span class="k">First try: ${v.first} of ${n}</span>${v.first===n?"All correct!":"Read the explanations under each question."}</div>`;
-  const filled = v.gaps.every(x=>v.easy ? x.sel!==null : x.typed.trim());
+  const filled = v.gaps.every(x=>choose ? x.sel!==null : x.typed.trim());
   $app.innerHTML = `
   <div class="top"><button type="button" class="back" id="back">← Back</button>${coinBadge(v.tick)}</div>
-  <span class="label">Test ${t.id} · ${PARTS[p].name} · ${v.easy && p>1 ? "Easy version" : "Exam-like"}</span>
+  <span class="label">Test ${t.id} · ${PARTS[p].name}${p>1 ? (v.easy ? " · Easy version" : " · Exam-like") : ""}</span>
   <div class="task">${esc(v.easy && PARTS[p].easy ? PARTS[p].easy : PARTS[p].task)}</div>
   ${body}
   <div aria-live="polite">${fb}</div>
@@ -1855,25 +1892,52 @@ function fcePart(){
     document.getElementById("redo").onclick=()=>{ view = {exam:"first", week:"fce"}; startPart(v.id, p, v.back); };
     return;
   }
-  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
-    const x = v.gaps[+b.dataset.g]; x.sel = +b.dataset.o; x.status = null;
-    if(p<4) v.open = null;
-    const y = scrollY; fcePart(); scrollTo(0,y);
+  const keep = f => { const y = scrollY; f(); fcePart(); scrollTo(0,y); };
+  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>keep(()=>{ const x = v.gaps[+b.dataset.g]; x.sel = +b.dataset.o; x.status = null; v.open = null; }));
+  $app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>keep(()=>{ const i = +b.dataset.pick; v.open = v.open===i ? null : i; }));
+  /* clues: reveal the next one; a form from the list goes into the gap */
+  const psg0 = document.getElementById("psg");
+  /* Parts 2-3, easy version: the clue box opens under the gap you are typing in, without redrawing the page */
+  const cluePop = i => {
+    const old = document.getElementById("cpop"); if(old) old.remove();
+    const x = v.gaps[i]; if(!x || !x.clues || x.status==="ok" || !psg0) return;
+    const pop = document.createElement("div"); pop.className = "gap-pop"; pop.id = "cpop"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label",`Clues for gap ${i+1}`);
+    pop.innerHTML = clueBox(x.clues, x.cl, i); psg0.appendChild(pop);
+    const g = psg0.querySelector(`[data-in="${i}"]`), pr = psg0.getBoundingClientRect(), r = g.getBoundingClientRect();
+    pop.style.top = (r.bottom - pr.top + 8) + "px";
+    pop.style.left = Math.max(8, Math.min(r.left - pr.left - 20, pr.width - pop.offsetWidth - 8)) + "px";
+    bindClues(pop);
+  };
+  const bindClues = root => {
+    root.querySelectorAll("[data-cl]").forEach(b=>{ b.onmousedown = e => e.preventDefault(); b.onclick=()=>{
+      const i = +b.dataset.cl; v.gaps[i].cl++;
+      if(p<4) cluePop(i); else keep(()=>{});
+    }; });
+    root.querySelectorAll("[data-ci]").forEach(b=>{ b.onmousedown = e => e.preventDefault(); b.onclick=()=>{
+      const i = +b.dataset.ci, x = v.gaps[i]; x.typed = b.dataset.cw; if(x.status==="bad") x.status = null;
+      const inp = $app.querySelector(`[data-in="${i}"]`); if(inp){ inp.value = x.typed; }
+      const old = document.getElementById("cpop"); if(old) old.remove();
+      document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
+    }; });
+  };
+  if(p===4) bindClues($app);
+  $app.querySelectorAll("[data-in]").forEach(inp=>{
+    inp.oninput=()=>{
+      const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null;
+      if(p===4){ const g4 = $app.querySelectorAll(".kwt .gap")[+inp.dataset.in]; if(g4) g4.innerHTML = inp.value.trim()?esc(inp.value):"&nbsp;"; }
+      document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
+    };
+    if(p<4 && v.easy) inp.onfocus=()=>cluePop(+inp.dataset.in);
   });
-  $app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.pick; v.open = v.open===i ? null : i; const y = scrollY; fcePart(); scrollTo(0,y); });
   const gp = document.getElementById("gpop"), psg = document.getElementById("psg");
   if(gp && psg){
-    const g = psg.querySelector(`[data-pick="${v.open}"]`), pr = psg.getBoundingClientRect(), r = g.getBoundingClientRect();
+    const g = psg.querySelector(`[data-pick="${v.open}"]`) || psg.querySelector(`[data-in="${v.open}"]`), pr = psg.getBoundingClientRect(), r = g.getBoundingClientRect();
     gp.style.top = (r.bottom - pr.top + 8) + "px";
     gp.style.left = Math.max(8, Math.min(r.left - pr.left - 20, pr.width - gp.offsetWidth - 8)) + "px";
   }
-  $app.querySelectorAll("[data-in]").forEach(inp=>inp.oninput=()=>{
-    const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null;
-    if(p===4){ const g4 = $app.querySelectorAll(".kwt .gap")[+inp.dataset.in]; if(g4) g4.innerHTML = inp.value.trim()?esc(inp.value):"&nbsp;"; }
-    document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
-  });
   document.getElementById("check").onclick=()=>{
-    v.gaps.forEach(x=>{ x.status = v.easy ? (x.opts[x.sel].ok ? "ok" : "bad") : (fceMatch(x.typed, x.g.a) ? "ok" : "bad"); });
+    v.open = null;
+    v.gaps.forEach(x=>{ x.status = choose ? (x.opts[x.sel].ok ? "ok" : "bad") : (fceMatch(x.typed, x.g.a) ? "ok" : "bad"); });
     if(v.round===0){
       v.first = v.gaps.filter(x=>x.status==="ok").length;
       v.earned = v.first*2; state.coins += v.first*2; if(v.first) v.tick = true;

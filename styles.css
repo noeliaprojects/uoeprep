@@ -647,3 +647,17 @@ html{scroll-padding-bottom:96px}
 .gap-pop .kw{margin:0 0 8px}
 .gap-pop .chips{gap:8px}
 .gap-pop .chip{min-height:40px;font-size:16px}
+.clues{margin:10px 0 0}
+.clue-btn{font:inherit;font-weight:800;font-size:14px;background:var(--c1);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;box-shadow:2px 2px 0 var(--line);cursor:pointer}
+.clue-btn:active{transform:translate(2px,2px);box-shadow:none}
+.clue{margin:0 0 8px;font-size:15px;line-height:1.45}
+.clue-t{display:block;font-weight:800;font-size:13px;color:var(--pencil)}
+.chips.forms{margin:0 0 8px}
+.gap-pop .clue{max-width:260px}
+.clues .chip,.gap-pop .chips.forms .chip{min-height:38px}
+/* scratch card waiting: a small blinking dot */
+.tab .ic,.hello .av{position:relative}
+.dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#e5484d;border:2px solid var(--sheet);animation:dotPulse 1.4s ease-in-out infinite}
+.hello .av .dot{top:0;right:0}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
