@@ -1722,7 +1722,9 @@ function cluesFor(kind, g){
     return [{html:`You need <b>${posP3(g.a[0], g.t)}</b>.`}, {forms}];
   }
   const pats = [...g.e.matchAll(/<b>([^<]*\+[^<]*)<\/b>/g)].map(m=>m[1]);
-  return [{html:`<span class="clue-t">${esc(tp.title)}</span>${pats.length ? `Use: <b>${pats.join(" · ")}</b>` : esc(tp.h)}`}];
+  const words = normx(g.a[0]).split(" ").filter(Boolean).length;
+  return [{html:`The answer has <b>${words} words</b>, including <b>${esc(g.k)}</b>.<span class="clue-t" style="margin-top:4px">Short forms like don't count as two words.</span>`},
+          {html:`<span class="clue-t">${esc(tp.title)}</span>${pats.length ? `Use: <b>${pats.join(" · ")}</b>` : esc(tp.h)}`}];
 }
 function clueBox(clues, shown, idx){
   const parts = clues.slice(0, shown).map(c => c.forms
