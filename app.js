@@ -1713,7 +1713,7 @@ function fceBest(t,p){ const b = state.best[`first:t${t}:p${p}`]; return b===und
 
 function modeSwitch(){
   return `<div class="mode-row"><span class="label">Mode</span><div class="level" role="group" aria-label="Mode">
-    <button type="button" data-mode="easy" aria-pressed="${fceMode()==="easy"}">Easy: choose</button><button type="button" data-mode="exam" aria-pressed="${fceMode()==="exam"}">Exam: write</button></div></div>`;
+    <button type="button" data-mode="easy" aria-pressed="${fceMode()==="easy"}">Easy version</button><button type="button" data-mode="exam" aria-pressed="${fceMode()==="exam"}">Exam-like</button></div></div>`;
 }
 function bindMode(again){ $app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ state.fceMode = b.dataset.mode; save(); again(); }); }
 
@@ -1834,7 +1834,7 @@ function fcePart(){
   const filled = v.gaps.every(x=>v.easy ? x.sel!==null : x.typed.trim());
   $app.innerHTML = `
   <div class="top"><button type="button" class="back" id="back">← Back</button>${coinBadge(v.tick)}</div>
-  <span class="label">Test ${t.id} · ${PARTS[p].name} · ${v.easy && p>1 ? "Easy" : "Exam"}</span>
+  <span class="label">Test ${t.id} · ${PARTS[p].name} · ${v.easy && p>1 ? "Easy version" : "Exam-like"}</span>
   <div class="task">${esc(v.easy && PARTS[p].easy ? PARTS[p].easy : PARTS[p].task)}</div>
   ${body}
   <div aria-live="polite">${fb}</div>
