@@ -661,3 +661,6 @@ html{scroll-padding-bottom:96px}
 .hello .av .dot{top:0;right:0}
 @keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.55}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.gap-pop{padding-top:12px}
+.pop-x{position:absolute;top:-14px;right:-12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--sheet);color:var(--ink);font-size:20px;line-height:1;font-weight:700;display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--line);padding:0}
+.pop-x:active{transform:translate(1px,1px);box-shadow:none}

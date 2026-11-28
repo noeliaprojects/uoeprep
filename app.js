@@ -1855,7 +1855,7 @@ function fcePart(){
     if(v.open!=null && !finished){
       const x = v.gaps[v.open];
       pop = choose
-        ? `<div class="gap-pop" id="gpop" role="dialog" aria-label="Options for gap ${v.open+1}"><div class="chips">${x.opts.map((o,oi)=>
+        ? `<div class="gap-pop" id="gpop" role="dialog" aria-label="Options for gap ${v.open+1}"><button type="button" class="pop-x" aria-label="Close">×</button><div class="chips">${x.opts.map((o,oi)=>
             `<button type="button" class="chip" data-g="${v.open}" data-o="${oi}" aria-pressed="${x.sel===oi}">${esc(o.t)}</button>`).join("")}</div></div>`
         : "";
     }
@@ -1902,7 +1902,8 @@ function fcePart(){
     const old = document.getElementById("cpop"); if(old) old.remove();
     const x = v.gaps[i]; if(!x || !x.clues || x.status==="ok" || !psg0) return;
     const pop = document.createElement("div"); pop.className = "gap-pop"; pop.id = "cpop"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label",`Clues for gap ${i+1}`);
-    pop.innerHTML = clueBox(x.clues, x.cl, i); psg0.appendChild(pop);
+    pop.innerHTML = `<button type="button" class="pop-x" aria-label="Close">×</button>${clueBox(x.clues, x.cl, i)}`; pop.dataset.i = i; psg0.appendChild(pop);
+    pop.querySelector(".pop-x").onclick = () => pop.remove();
     const g = psg0.querySelector(`[data-in="${i}"]`), pr = psg0.getBoundingClientRect(), r = g.getBoundingClientRect();
     pop.style.top = (r.bottom - pr.top + 8) + "px";
     pop.style.left = Math.max(8, Math.min(r.left - pr.left - 20, pr.width - pop.offsetWidth - 8)) + "px";
@@ -1927,8 +1928,22 @@ function fcePart(){
       if(p===4){ const g4 = $app.querySelectorAll(".kwt .gap")[+inp.dataset.in]; if(g4) g4.innerHTML = inp.value.trim()?esc(inp.value):"&nbsp;"; }
       document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
     };
-    if(p<4 && v.easy) inp.onfocus=()=>cluePop(+inp.dataset.in);
+    if(p<4 && v.easy){
+      inp.onfocus=()=>{ inp._t = Date.now(); cluePop(+inp.dataset.in); };
+      /* tapping the same gap again closes its clue box */
+      inp.onclick=()=>{ if(Date.now() - (inp._t||0) < 400) return; const c = document.getElementById("cpop");
+        if(c && c.dataset.i===inp.dataset.in) c.remove(); else cluePop(+inp.dataset.in); };
+    }
   });
+  const gx = document.querySelector("#gpop .pop-x"); if(gx) gx.onclick = () => keep(()=>{ v.open = null; });
+  /* a tap anywhere outside the box closes it */
+  document.onpointerdown = e => {
+    if(view !== v) return;
+    const c = document.getElementById("cpop");
+    if(c && !c.contains(e.target) && !(e.target.dataset && e.target.dataset.in===c.dataset.i)) c.remove();
+    const g = document.getElementById("gpop");
+    if(g && !g.contains(e.target) && !e.target.closest("[data-pick]")) keep(()=>{ v.open = null; });
+  };
   const gp = document.getElementById("gpop"), psg = document.getElementById("psg");
   if(gp && psg){
     const g = psg.querySelector(`[data-pick="${v.open}"]`) || psg.querySelector(`[data-in="${v.open}"]`), pr = psg.getBoundingClientRect(), r = g.getBoundingClientRect();
