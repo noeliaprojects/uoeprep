@@ -17,9 +17,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
 const norm = s => String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
 const LETTERS = "ABCD";
-const weekName = w => new Date(w.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const weekName = w => w.label || new Date(w.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 const exam = () => EXAMS.find(x=>x.id===view.exam);
-const week = () => exam().weeks.find(w=>w.date===view.week);
+const week = () => view.exam==='first' && FCE_ON ? fceWeek() : exam().weeks.find(w=>w.date===view.week);
 const VOCAB = {phrasal:"Phrasal verbs", colloc:"Collocations", fixed:"Fixed phrases"};
 
 /* ── coins & pets ── */
@@ -73,7 +73,7 @@ function exHTML(ex){ return esc(ex).replace(/\{([^}]+)\}/, "<b>$1</b>"); }
 /* ── router ── */
 let view = {name:"exams"};
 function go(v){ view = v; render(); window.scrollTo(0,0); }
-const TAB_OF = {exams:"learn", weeks:"learn", week:"learn", grammar:"learn", explainList:"learn", explain:"learn", exerciseList:"learn", vocab:"learn", flash:"learn",
+const TAB_OF = {exams:"learn", weeks:"learn", week:"learn", grammar:"learn", explainList:"learn", explain:"learn", exerciseList:"learn", vocab:"learn", flash:"learn", fceTests:"learn", fceTest:"learn", fceParts:"learn", fcePartList:"learn",
   pet:"pet", shop:"pet", myPets:"pet", places:"pet", postcards:"pet", postcardView:"pet", photos:"pet", games:"games"};
 const TAB_IC = {
   learn:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>`,
@@ -100,7 +100,7 @@ function tabBar(){
 }
 function render(){
   tabBar();
-  ({exams, weeks, week:weekView, grammar, explainList, explain, exerciseList, vocab, practice, result, pet, shop, myPets, flash, study, ftest, places, games, wsearch, hangman, anagram, memory, timer, scratch, photos, postcards, postcardView})[view.name]();
+  ({exams, weeks, week:weekView, grammar, explainList, explain, exerciseList, vocab, practice, result, pet, shop, myPets, flash, study, ftest, places, games, wsearch, hangman, anagram, memory, timer, scratch, photos, postcards, postcardView, fceTests, fceTest, fceParts, fcePartList, fcePart})[view.name]();
 }
 function header(backTo, crumb){
   return `<div class="top"><button type="button" class="back" id="back">← Back</button>${crumb?`<span class="label crumb">${esc(crumb)}</span>`:""}</div>`;
@@ -124,12 +124,12 @@ function exams(){
   </button>
   <div class="top"><div class="brand"><span class="label">Use of English</span><h1>Choose your exam</h1></div></div>
   <div class="menu">${EXAMS.map(x=>{
-    const ok = x.weeks.length>0;
+    const ok = x.weeks.length>0 || (x.id==="first" && FCE_ON);
     return `<button type="button" class="menu-btn" data-exam="${x.id}" ${ok?"":"disabled"}>
       <span class="t">${esc(x.name)}</span>${ok?'<span class="arr" aria-hidden="true">→</span>':'<span class="soon">Coming soon</span>'}</button>`;
   }).join("")}</div>
   ${installHTML()}`;
-  $app.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>go({name:"weeks", exam:b.dataset.exam}));
+  $app.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>go(b.dataset.exam==="first" ? {name:"week", exam:"first", week:"fce"} : {name:"weeks", exam:b.dataset.exam}));
   document.getElementById("petrow").onclick=()=>go({name:"pet"});
   bindInstall();
 }
@@ -273,6 +273,7 @@ function weeks(){
 
 /* 3 · grammar / phrasal verbs / collocations */
 function weekView(){
+  if(view.exam==="first"){ fceHome(); return; }
   const w = week();
   $app.innerHTML = `
   ${header(null, exam().name)}
@@ -303,6 +304,7 @@ function grammar(){
   document.getElementById("pr").onclick=()=>go(at({name:"exerciseList"}));
 }
 function explainList(){
+  if(view.exam==="first"){ fceTopics(); return; }
   const w = week();
   $app.innerHTML = `
   ${header(null, "Grammar")}
@@ -352,13 +354,26 @@ function vocab(){
   <div class="unit-head"><h2>${VOCAB[view.k]}</h2></div>
   <button type="button" class="big" id="drill"><span class="t">Exercises</span>
     <span class="s">${Math.min(VOCAB_SIZE, vocabItems(sec).length)} questions, different each time${state.best[key]!==undefined?` · best ${Math.round(state.best[key]*100)}%`:""}</span></button>
-  <div class="list" style="margin-top:16px">${sec.entries.slice().sort((x,y)=>x.term.replace(/^(be|the) /,"").localeCompare(y.term.replace(/^(be|the) /,""))).map(e=>`
+  ${view.exam==="first" ? `<button type="button" class="big" id="examq" style="margin-top:12px"><span class="t">Exam questions</span>
+    <span class="s">${fceTermItems(sec.entries.map(e=>e.term)).length} questions from the tests with these ${VOCAB[view.k].toLowerCase()}</span></button>` : ""}
+  <div class="list" style="margin-top:16px">${sec.entries.slice().sort((x,y)=>x.term.replace(/^(be|the) /,"").localeCompare(y.term.replace(/^(be|the) /,""))).map(e=>{
+    const nq = view.exam==="first" ? fceTermItems([e.term]).length : 0;
+    return `
     <div class="entry">
-      <div class="et"><b>${esc(e.term)}</b></div>
+      <div class="et"><b>${esc(e.term)}</b>${view.exam==="first"?`<button type="button" class="chip mini" data-term="${esc(e.term)}">Practise${nq?` · ${nq} in tests`:""}</button>`:""}</div>
       <div class="em">${esc(e.m)}</div>
       <div class="ex">${exHTML(e.ex)}</div>
-    </div>`).join("")}</div>`;
+    </div>`;}).join("")}</div>`;
   bindBack(at({name:"week"}));
+  if(view.exam==="first"){
+    const k = view.k, back = at({name:"vocab", k});
+    document.getElementById("examq").onclick=()=>startSession({key:`first:fce:${k}:exam`, title:`${VOCAB[k]} in the tests`, back, items:shuffle(fceTermItems(sec.entries.map(e=>e.term)))});
+    $app.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{
+      const e = sec.entries.find(x=>x.term===b.dataset.term);
+      const own = vocabItems({entries:[e], items:sec.items.filter(it=>it.o[0]===e.term)});
+      startSession({key:`first:fce:${k}:${e.term}`, title:e.term, back, items:shuffle(own.concat(fceTermItems([e.term])))});
+    });
+  }
   document.getElementById("drill").onclick=()=>startSession({key, title:VOCAB[view.k], back:at({name:"vocab", k:view.k}), vocabK:view.k, items:vocabSession(sec)});
 }
 
@@ -544,11 +559,12 @@ function practice(){
     const cls = it.done ? (it.correct ? "right" : "wrong") : (it.tries ? "wrong" : "");
     body = `<form class="write" id="wf" autocomplete="off">
       <input id="ans" type="text" autocapitalize="off" spellcheck="false" aria-label="Your answer"
-        class="${cls}" value="${esc(it.done ? it.typed : "")}" ${it.done?"disabled":""} placeholder="one word">
+        class="${cls}" value="${esc(it.done ? it.typed : "")}" ${it.done?"disabled":""} placeholder="${it.ph||"one word"}">
       <button class="btn" type="submit" ${it.done?"disabled":""}>Check</button></form>`;
   }
   const topic = v.showTopic && it.topic ? `<br><span class="explain">${esc(it.topic)}</span>` : "";
   let fb = "";
+  if(it.done && it.result==="bad" && it.multi) it.a = it.a.slice(0,3);
   if(it.done && it.result==="ok" && it.tries===0) fb = `<div class="fb ok"><span class="k">Correct</span>${it.e}${topic}</div>`;
   else if(it.done && it.result==="ok") fb = `<div class="fb hint"><span class="k">Right on the second try · it will come back</span>${it.e}${topic}</div>`;
   else if(it.done) fb = `<div class="fb bad"><span class="k">Answer: ${esc(it.type==="mc"?okAns:it.a.join(" / "))} · it will come back</span>${it.e}${topic}</div>`;
@@ -559,6 +575,7 @@ function practice(){
   <span class="label">${v.petEmoji?`<span class="petask" aria-hidden="true">${v.petEmoji}</span> `:""}${esc(v.title)}</span>
   <div class="bar"><i style="width:${pct}%"></i></div>
   ${it.again?`<div class="task"><span class="lvltag again">again</span></div>`:""}
+  ${it.pre?`<p class="pre">${it.pre}</p>`:""}
   <p class="q">${q}</p>
   ${body}
   <div aria-live="polite">${fb}</div>
@@ -577,8 +594,8 @@ function practice(){
       e.preventDefault();
       const val = norm(inp.value); if(!val) return;
       it.typed = inp.value.trim();
-      it.correct = it.a.some(a=>norm(a)===val);
-      if(!it.correct && it.tries===0 && val.includes(" ")){ it.tries=1; it.h = "Write only ONE word."; practice(); return; }
+      it.correct = it.a.some(a=>norm(a)===val) || fceMatch(inp.value, it.a);
+      if(!it.correct && it.tries===0 && !it.multi && val.includes(" ")){ it.tries=1; it.h = "Write only ONE word."; practice(); return; }
       settle(it, it.correct); practice();
     };
   }
@@ -1609,6 +1626,237 @@ if(/[?&]rasca-noelia\b/.test(location.search)){
   history.replaceState(null, "", location.pathname);
   view = {name:"pet"};
 }
+
+/* ═════════════ B2 First: Use of English ═════════════ */
+const FCE_ON = typeof FCE !== "undefined";
+const FCE_TAG = {causative:"passive", "wf-verb":"wf-adv"};
+const topicOf = t => FCE_TAG[t] || t;
+const PARTS = {
+  1:{name:"Part 1", what:"Multiple-choice cloze", task:"Choose the answer that best fits each gap."},
+  2:{name:"Part 2", what:"Open cloze", task:"Write ONE word in each gap.", easy:"Choose the word that fits each gap."},
+  3:{name:"Part 3", what:"Word formation", task:"Use the word in capitals to form a word that fits each gap.", easy:"Choose the form of the word in capitals that fits each gap."},
+  4:{name:"Part 4", what:"Key word transformation", task:"Complete the second sentence so that it means the same as the first. Use the word given and write 2 to 5 words.", easy:"Choose the words that complete the second sentence with the same meaning."}
+};
+const fceMode = () => state.fceMode || "exam";
+/* a gap is marked right when it matches any accepted answer, ignoring case, extra spaces,
+   curly apostrophes, final full stops and short forms (don't = do not) */
+const EXPAND = [[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"cannot"],[/\bcan not\b/g,"cannot"],[/\bshan't\b/g,"shall not"],[/n't\b/g," not"],[/'re\b/g," are"],[/'ve\b/g," have"],[/'ll\b/g," will"],[/'m\b/g," am"],[/'d\b/g," would"]];
+function normx(s){
+  let x = norm(s).replace(/^'+|'+$/g,"");
+  if(/^'?(ve|re|ll|m|d|s)\b/.test(x)) x = x.replace(/^'?/,"'");
+  EXPAND.forEach(([re,to])=>x = x.replace(re,to));
+  return x.replace(/^'/,"").replace(/\s+/g," ").trim();
+}
+const fceMatch = (typed, answers) => { const v = normx(typed); return !!v && answers.some(a=>normx(a)===v); };
+
+function sentenceOf(text, n, gaps){
+  const ss = text.match(/[^.!?]+[.!?]+['’"]?\s*/g) || [text];
+  const s = ss.find(x=>x.includes(`[${n}]`)) || text;
+  return s.replace(/\[(\d)\]/g, (m,k)=> +k===n ? "___" : gaps[k-1].a[0]).trim();
+}
+/* every question in the bank as a practice item, in the current mode */
+function fceItems(filter){
+  const easy = fceMode()==="easy", out = [], TP = id => FCE.topics.find(t=>t.id===topicOf(id));
+  FCE.tests.forEach(t=>{
+    [1,2,3].forEach(p=>{
+      const P = t["p"+p];
+      P.gaps.forEach((g,ix)=>{
+        if(!filter(g)) return;
+        const tp = TP(g.t), src = `Test ${t.id} · Part ${p}`;
+        const base = {q:sentenceOf(P.text, ix+1, P.gaps), h:tp?tp.h:"Read the whole sentence.", e:`${g.e} <span class="src">${src}</span>`, topic:tp?tp.title:""};
+        if(p===3) base.pre = `Word: <b class="kw">${esc(g.w)}</b>`;
+        out.push(p===1 || easy ? Object.assign(base,{type:"mc", o:g.o}) : Object.assign(base,{type:"open", a:g.a, ph:p===3?"the new word":"one word"}));
+      });
+    });
+    t.p4.forEach(q=>{ if(filter(q)) out.push(p4Item(q, `Test ${t.id} · Part 4`, easy)); });
+  });
+  FCE.extra.forEach(q=>{ if(filter(q)) out.push(p4Item(q, "Extra practice", easy)); });
+  return out;
+}
+function p4Item(q, src, easy){
+  const tp = FCE.topics.find(t=>t.id===topicOf(q.t));
+  const base = {q:q.s2, pre:`${esc(q.s1)}<br><b class="kw">${esc(q.k)}</b>`, h:tp?tp.h:"Use the word given.", e:`${q.e} <span class="src">${src}</span>`, topic:tp?tp.title:""};
+  return easy ? Object.assign(base,{type:"mc", o:q.o}) : Object.assign(base,{type:"open", a:q.a, multi:true, ph:"2 to 5 words"});
+}
+
+let FCE_W = null;
+function fceWeek(){
+  if(FCE_W) return FCE_W;
+  const grammar = FCE.topics.map(tp=>{
+    const u = {id:tp.id, title:tp.title, group:tp.g, explain:`<p class="parts-note">Comes up in ${esc(tp.parts)}.</p>${tp.explain}`};
+    Object.defineProperty(u, "items", {get:()=>fceItems(g=>topicOf(g.t)===tp.id)});
+    return u;
+  });
+  const sec = k => {
+    const E = FCE.vocab[k];
+    return {entries:E, items:E.map(e=>({type:"mc", q:e.fill, o:[e.term, ...shuffle(E.filter(x=>x.term!==e.term)).slice(0,3).map(x=>x.term)],
+      h:"Read the whole sentence. Which expression makes sense here?", e:`<b>${esc(e.term)}</b> = ${esc(e.m)}.`}))};
+  };
+  FCE_W = {date:"fce", label:"B2 First", grammar, phrasal:sec("phrasal"), colloc:sec("colloc"), fixed:sec("fixed"), tests:[]};
+  return FCE_W;
+}
+const fceTermItems = terms => fceItems(g=>g.v && terms.includes(g.v));
+function fceBest(t,p){ const b = state.best[`first:t${t}:p${p}`]; return b===undefined ? "" : `${Math.round(b*100)}%`; }
+
+function modeSwitch(){
+  return `<div class="mode-row"><span class="label">Mode</span><div class="level" role="group" aria-label="Mode">
+    <button type="button" data-mode="easy" aria-pressed="${fceMode()==="easy"}">Easy: choose</button><button type="button" data-mode="exam" aria-pressed="${fceMode()==="exam"}">Exam: write</button></div></div>`;
+}
+function bindMode(again){ $app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ state.fceMode = b.dataset.mode; save(); again(); }); }
+
+function fceHome(){
+  const w = fceWeek(), [kn, all] = learned(w);
+  $app.innerHTML = `
+  ${header(null, "B2 First")}
+  <div class="unit-head"><h2>Use of English</h2></div>
+  ${modeSwitch()}
+  <div class="stiles">
+    <button type="button" class="stile" id="ft"><span class="t">Tests</span><span class="s">${FCE.tests.length} tests</span></button>
+    <button type="button" class="stile" id="fp"><span class="t">Parts</span><span class="s">Part 1 to Part 4</span></button>
+    <button type="button" class="stile" id="fg"><span class="t">Grammar</span><span class="s">${w.grammar.length} topics</span></button>
+    <button type="button" class="stile" id="p"><span class="t">Phrasal verbs</span><span class="s">${w.phrasal.entries.length} phrasal verbs</span></button>
+    <button type="button" class="stile" id="c"><span class="t">Collocations</span><span class="s">${w.colloc.entries.length} collocations</span></button>
+    <button type="button" class="stile" id="f"><span class="t">Fixed phrases</span><span class="s">${w.fixed.entries.length} phrases</span></button>
+  </div>
+  <button type="button" class="menu-btn flash" id="fl"><span class="t">Flashcards</span><span class="s">${kn} / ${all} learned</span><span class="arr" aria-hidden="true">→</span></button>
+  <p class="note" style="margin-top:20px">All the tests here are written for this app. Cambridge also has free official sample tests: <a href="https://www.cambridgeenglish.org/exams-and-tests/first/preparation/" target="_blank" rel="noopener">cambridgeenglish.org</a></p>`;
+  bindBack({name:"exams"}); bindMode(fceHome);
+  document.getElementById("ft").onclick=()=>go(at({name:"fceTests"}));
+  document.getElementById("fp").onclick=()=>go(at({name:"fceParts"}));
+  document.getElementById("fg").onclick=()=>go(at({name:"explainList"}));
+  document.getElementById("p").onclick=()=>go(at({name:"vocab", k:"phrasal"}));
+  document.getElementById("c").onclick=()=>go(at({name:"vocab", k:"colloc"}));
+  document.getElementById("f").onclick=()=>go(at({name:"vocab", k:"fixed"}));
+  document.getElementById("fl").onclick=()=>go(at({name:"flash", f:"all"}));
+}
+function fceTests(){
+  $app.innerHTML = `${header(null, "B2 First")}
+  <div class="unit-head"><h2>Tests</h2></div>
+  <div class="menu">${FCE.tests.map(t=>{ const done = [1,2,3,4].filter(p=>fceBest(t.id,p)).length;
+    return `<button type="button" class="menu-btn" data-t="${t.id}"><span class="t">Test ${t.id}</span><span class="s">${done?`${done} / 4 parts done`:"4 parts"}</span><span class="arr" aria-hidden="true">→</span></button>`; }).join("")}</div>`;
+  bindBack(at({name:"week"}));
+  $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go(at({name:"fceTest", t:+b.dataset.t})));
+}
+function fceTest(){
+  const t = FCE.tests.find(x=>x.id===view.t);
+  $app.innerHTML = `${header(null, "Tests")}
+  <div class="unit-head"><h2>Test ${t.id}</h2></div>
+  ${modeSwitch()}
+  <div class="menu">${[1,2,3,4].map(p=>`<button type="button" class="menu-btn" data-p="${p}"><span class="t">${PARTS[p].name}</span>
+    <span class="s">${fceBest(t.id,p) ? "best "+fceBest(t.id,p) : PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
+  bindBack(at({name:"fceTests"})); bindMode(fceTest);
+  $app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>startPart(t.id, +b.dataset.p, at({name:"fceTest", t:t.id})));
+}
+function fceParts(){
+  $app.innerHTML = `${header(null, "B2 First")}
+  <div class="unit-head"><h2>Parts</h2></div>
+  ${modeSwitch()}
+  <div class="menu">${[1,2,3,4].map(p=>`<button type="button" class="menu-btn" data-p="${p}"><span class="t">${PARTS[p].name}</span><span class="s">${PARTS[p].what}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
+  bindBack(at({name:"week"})); bindMode(fceParts);
+  $app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>go(at({name:"fcePartList", p:+b.dataset.p})));
+}
+function fcePartList(){
+  const p = view.p;
+  $app.innerHTML = `${header(null, "Parts")}
+  <div class="unit-head"><span class="label">${PARTS[p].what}</span><h2>${PARTS[p].name}</h2></div>
+  <div class="menu">${FCE.tests.map(t=>`<button type="button" class="menu-btn" data-t="${t.id}"><span class="t">Test ${t.id}${p<4?` · ${esc(t["p"+p].title)}`:""}</span>
+    <span class="s">${fceBest(t.id,p) ? "best "+fceBest(t.id,p) : ""}</span><span class="arr" aria-hidden="true">→</span></button>`).join("")}</div>`;
+  bindBack(at({name:"fceParts"}));
+  $app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startPart(+b.dataset.t, p, at({name:"fcePartList", p})));
+}
+function fceTopics(){
+  const w = fceWeek(), groups = ["Grammar","Word formation","Vocabulary"];
+  $app.innerHTML = `${header(null, "B2 First")}
+  <div class="unit-head"><h2>Grammar</h2></div>
+  <p class="note">Choose a topic: first the explanation, then every exam question on it.</p>
+  ${modeSwitch()}
+  ${groups.map(g=>`<span class="label group-l">${g}</span><div class="menu">${w.grammar.filter(u=>u.group===g).map(u=>`
+    <button type="button" class="menu-btn" data-u="${u.id}"><span class="t">${esc(u.title)}</span><span class="s">${bestTag(`first:fce:g:${u.id}`)||u.items.length+" questions"}</span></button>`).join("")}</div>`).join("")}`;
+  bindBack(at({name:"week"})); bindMode(fceTopics);
+  $app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>go(at({name:"explain", u:b.dataset.u})));
+}
+
+/* one part of a test, done like the real exam */
+function startPart(id, p, back){
+  const t = FCE.tests.find(x=>x.id===id), easy = fceMode()==="easy" || p===1;
+  const qs = p===4 ? t.p4 : t["p"+p].gaps;
+  go(at({name:"fcePart", id, p, back, easy, round:0, earned:0, first:0,
+    gaps: qs.map(g=>({g, opts: easy ? shuffle(g.o.map((o,ix)=>({t:o, ok:ix===0}))) : null, sel:null, typed:"", status:null}))}));
+}
+function fcePart(){
+  const v = view, t = FCE.tests.find(x=>x.id===v.id), p = v.p, P = p<4 ? t["p"+p] : null;
+  const finished = v.round===2 || (v.round===1 && v.gaps.every(x=>x.status==="ok"));
+  const shown = x => v.easy ? (x.sel!==null ? x.opts[x.sel].t : "") : x.typed;
+  const answerOf = x => v.easy ? x.opts.find(o=>o.ok).t : x.g.a[0];
+  const field = (x, ix) => {
+    const lock = x.status==="ok" || finished;
+    if(v.easy) return `<div class="chips">${x.opts.map((o,oi)=>{
+      let cls = "chip";
+      if(x.status && x.sel===oi) cls += x.status==="ok" ? " ok" : " bad";
+      if(finished && o.ok) cls = "chip ok";
+      return `<button type="button" class="${cls}" data-g="${ix}" data-o="${oi}" aria-pressed="${x.sel===oi}" ${lock?"disabled":""}>${esc(o.t)}</button>`;}).join("")}</div>`;
+    const cls = x.status ? (x.status==="ok" ? "right" : "wrong") : "";
+    return `<input class="fce-in ${cls}" data-in="${ix}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+      aria-label="Answer ${ix+1}" placeholder="${p===4?"2 to 5 words":p===3?"new word":"one word"}" value="${esc(x.typed)}" ${lock?"disabled":""}>`;
+  };
+  const exp = x => finished ? `<p class="explain">${x.status==="ok"?"":`<b>Answer: ${esc(v.easy?answerOf(x):x.g.a.slice(0,3).join(" / "))}</b> · `}${x.g.e}</p>` : "";
+  let body;
+  if(p<4){
+    const text = esc(P.text).replace(/\[(\d)\]/g, (m,n)=>{
+      const x = v.gaps[n-1], st = x.status ? " "+x.status : "", wd = shown(x);
+      return `<span class="pgap${st}"><span class="num">${n}</span>${wd?esc(wd):"&nbsp;"}</span>`;
+    });
+    body = `<div class="passage"><h3>${esc(P.title)}</h3>${text}</div>
+      ${v.gaps.map((x,ix)=>`<div class="gapline"><span class="gn">${ix+1}</span><div>${p===3?`<span class="kw">${esc(x.g.w)}</span>`:""}${field(x,ix)}${exp(x)}</div></div>`).join("")}`;
+  } else {
+    body = v.gaps.map((x,ix)=>`<div class="kwt"><span class="gn">${ix+1}</span><div class="kwt-b">
+      <p class="s1">${esc(x.g.s1)}</p><p class="kwd"><b class="kw">${esc(x.g.k)}</b></p>
+      <p class="s2">${esc(x.g.s2).replace("___",`<span class="gap ${x.status||""}">${shown(x)?esc(shown(x)):"&nbsp;"}</span>`)}</p>
+      ${field(x,ix)}${exp(x)}</div></div>`).join("");
+  }
+  const n = v.gaps.length, okNow = v.gaps.filter(x=>x.status==="ok").length;
+  let fb = "";
+  if(v.round===1 && !finished) fb = `<div class="fb hint"><span class="k">${okNow} of ${n} correct</span>Try the ones in red again.</div>`;
+  if(finished) fb = `<div class="fb ${v.first>=n-1?"ok":"bad"}"><span class="k">First try: ${v.first} of ${n}</span>${v.first===n?"All correct!":"Read the explanations under each question."}</div>`;
+  const filled = v.gaps.every(x=>v.easy ? x.sel!==null : x.typed.trim());
+  $app.innerHTML = `
+  <div class="top"><button type="button" class="back" id="back">← Back</button>${coinBadge(v.tick)}</div>
+  <span class="label">Test ${t.id} · ${PARTS[p].name} · ${v.easy && p>1 ? "Easy" : "Exam"}</span>
+  <div class="task">${esc(v.easy && PARTS[p].easy ? PARTS[p].easy : PARTS[p].task)}</div>
+  ${body}
+  <div aria-live="polite">${fb}</div>
+  ${finished && v.earned ? `<p class="earned">+${v.earned} 🪙</p>` : ""}
+  <div class="actions">
+    ${finished ? `<button type="button" class="btn ghost" id="redo">Do it again</button><button type="button" class="btn" id="done">Finish</button>`
+      : `<button type="button" class="btn" id="check" ${filled?"":"disabled"}>${v.round===0?"Check":"Check again"}</button>`}
+  </div>`;
+  v.tick = false;
+  bindBack(v.back);
+  if(finished){
+    document.getElementById("done").onclick=()=>go(v.back);
+    document.getElementById("redo").onclick=()=>{ view = {exam:"first", week:"fce"}; startPart(v.id, p, v.back); };
+    return;
+  }
+  $app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ const x = v.gaps[+b.dataset.g]; x.sel = +b.dataset.o; x.status = null; fcePart(); });
+  $app.querySelectorAll("[data-in]").forEach(inp=>inp.oninput=()=>{
+    const x = v.gaps[+inp.dataset.in]; x.typed = inp.value; if(x.status==="bad") x.status = null;
+    const gp = $app.querySelectorAll(".pgap, .kwt .gap")[+inp.dataset.in];
+    if(gp) gp.innerHTML = (p<4?`<span class="num">${+inp.dataset.in+1}</span>`:"") + (inp.value.trim()?esc(inp.value):"&nbsp;");
+    document.getElementById("check").disabled = !v.gaps.every(y=>y.typed.trim());
+  });
+  document.getElementById("check").onclick=()=>{
+    v.gaps.forEach(x=>{ x.status = v.easy ? (x.opts[x.sel].ok ? "ok" : "bad") : (fceMatch(x.typed, x.g.a) ? "ok" : "bad"); });
+    if(v.round===0){
+      v.first = v.gaps.filter(x=>x.status==="ok").length;
+      v.earned = v.first; state.coins += v.first; if(v.first) v.tick = true;
+      const key = `first:t${v.id}:p${p}`, pct = v.first / n;
+      if(state.best[key]===undefined || pct>state.best[key]) state.best[key] = pct;
+    }
+    const fresh = v.gaps.filter(x=>x.status==="ok" && !x.counted); fresh.forEach(x=>x.counted = true); countDay(fresh.length);
+    save(); v.round++; fcePart(); window.scrollTo(0,0);
+  };
+}
+
 /* open straight on the only exam / week when there's just one */
 render();
 

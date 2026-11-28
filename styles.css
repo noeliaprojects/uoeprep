@@ -596,3 +596,27 @@ html{scroll-padding-bottom:96px}
 .hello .av{transition:transform .15s}
 @media (prefers-reduced-motion:reduce){.hello .av{transition:none}}
 .tab-pet{font-size:22px;line-height:22px;height:22px;display:block}
+
+/* B2 First */
+.stile:nth-child(5){background:var(--c2)} .stile:nth-child(6){background:var(--c1)}
+.mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.group-l{display:block;margin:22px 0 10px}
+.parts-note{font-weight:800;color:var(--pencil);margin:0 0 12px}
+.src{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--pencil)}
+.kw{display:inline-block;font-family:var(--f-display);font-weight:700;letter-spacing:.04em;background:var(--c1);border:2px solid var(--line);border-radius:10px;padding:1px 9px;color:var(--ink);margin-bottom:6px}
+.pre{margin:14px 0 6px;font-size:17px;line-height:1.5}
+.pre .kw{margin-top:8px}
+.kwt{display:flex;gap:12px;align-items:flex-start;background:var(--sheet);border:2px solid var(--line);border-radius:20px;padding:14px;margin:0 0 14px}
+.kwt-b{flex:1;min-width:0}
+.kwt .s1{margin:0 0 8px;font-size:16px}
+.kwt .kwd{margin:0 0 4px}
+.kwt .s2{margin:0 0 10px;font-size:16px;line-height:1.9}
+.fce-in{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink);margin-top:4px}
+.fce-in:focus-visible{outline:3px solid var(--biro);outline-offset:2px}
+.fce-in.right{background:var(--ok-soft);border-color:var(--ok)}
+.fce-in.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fce-in:disabled{opacity:1;color:var(--ink)}
+.chip.mini{font-size:13px;padding:4px 10px;min-height:32px;margin-left:10px;vertical-align:middle;box-shadow:2px 2px 0 var(--line);background:var(--c2)}
+.entry .et{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.entry .et .chip.mini{margin-left:auto}
+.kwt .gn{font-family:var(--f-mono);font-size:13px;width:26px;height:26px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--pencil);display:grid;place-items:center;color:var(--pencil)}

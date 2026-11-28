@@ -1,5 +1,5 @@
-const VERSION = "uoe-v33";
-const FILES = ["./","index.html","styles.css","data.js","app.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png"];
+const VERSION = "uoe-v34";
+const FILES = ["./","index.html","styles.css","data.js","fce.js","app.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png"];
 /* always ask the server (no-cache = check for a newer copy), so updates show up at once */
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, {cache:"reload"})))));
