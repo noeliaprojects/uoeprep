@@ -1758,8 +1758,336 @@ const CLASS_2026_10_28 = {
   ]
 };
 
+const CLASS_2026_12_16 = {
+  date: "2026-12-16",
+  grammar: [
+    { id:"beingpp", title:"Passive with -ing: being done",
+      explain:`
+<section><h3>What is it?</h3>
+<p>The passive after a word that needs -ing.</p>
+<p><b>being</b> + past participle.</p>
+<p class="exs">I hate <b>being told</b> what to do.</p>
+<p class="exs">She enjoys <b>being photographed</b>.</p></section>
+<section><h3>After see, watch, hear, witness</h3>
+<p>Someone sees something happen to someone else.</p>
+<p class="exs">We watched the old bridge <b>being knocked</b> down.</p>
+<p class="exs">I heard my name <b>being called</b>.</p></section>
+<section><h3>After prepositions</h3>
+<p class="exs">He left without <b>being seen</b>.</p>
+<p class="exs">She's afraid of <b>being forgotten</b>.</p>
+<p class="exs">After <b>being checked</b>, the bags went on the plane.</p></section>
+<section><h3>Active or passive?</h3>
+<dl class="pairs">
+<dt>active</dt><dd>the person does it<i>I like <b>helping</b> people.</i></dd>
+<dt>passive</dt><dd>it happens to the person<i>I like <b>being helped</b>.</i></dd>
+</dl></section>
+<section><h3>to be done</h3>
+<p>Verbs that take <b>to</b> use <b>to be</b> + past participle.</p>
+<p class="exs">Everyone wants <b>to be listened</b> to.</p>
+<p class="exs">The results are expected <b>to be published</b> soon.</p></section>
+<section><h3>Watch out</h3>
+<p class="exs no">I don't like be interrupted. ✗</p>
+<p class="exs">I don't like <b>being interrupted</b>. ✓</p></section>`,
+      items:[
+        {"type":"mc","q":"I really don't like ___ what to wear.","o":["being told","telling","be told","told"],"h":"Someone tells me. After 'like' + -ing.","e":"<b>being told</b> = passive -ing."},
+        {"type":"mc","q":"Crowds gathered to watch the statue ___ into place.","o":["being lifted","lifting","be lifted","to lift"],"h":"The statue doesn't lift itself.","e":"watch something <b>being lifted</b>."},
+        {"type":"mc","q":"The thief got into the house without ___.","o":["being seen","seeing","be seen","seen"],"h":"Nobody saw him. After a preposition.","e":"without <b>being seen</b>."},
+        {"type":"mc","q":"Most children hate ___ in front of their friends.","o":["being corrected","correcting","to correct","corrected"],"h":"Someone corrects the children.","e":"hate <b>being corrected</b>."},
+        {"type":"mc","q":"I could hear my name ___ over the loudspeaker.","o":["being announced","announcing","announce","to announce"],"h":"Someone was announcing my name.","e":"hear something <b>being announced</b>."},
+        {"type":"mc","q":"After ___ for two hours, the patient was allowed to go home.","o":["being examined","examining","be examined","examined"],"h":"The doctors examined the patient.","e":"after <b>being examined</b>."},
+        {"type":"mc","q":"She's worried about ___ from the team.","o":["being dropped","dropping","be dropped","to be drop"],"h":"The coach might drop her.","e":"worried about <b>being dropped</b>."},
+        {"type":"mc","q":"The new rules are expected ___ next month.","o":["to be introduced","being introduced","to introduce","be introduced"],"h":"expect + to. The rules don't introduce themselves.","e":"expected <b>to be introduced</b>."},
+        {"type":"mc","q":"Thousands of people witnessed the ship ___ out of the harbour.","o":["being towed","towing","to tow","tow"],"h":"Another boat pulls the ship.","e":"witness something <b>being towed</b>."},
+        {"type":"mc","q":"Nobody enjoys ___ for hours on the phone.","o":["being kept waiting","keeping waiting","be kept waiting","to keep waiting"],"h":"The company keeps you waiting.","e":"enjoy <b>being kept</b> waiting."},
+        {"type":"mc","q":"He avoided ___ by wearing a hat and dark glasses.","o":["being recognised","recognising","to be recognised","recognised"],"h":"avoid + -ing. People might recognise him.","e":"avoid <b>being recognised</b>."},
+        {"type":"mc","q":"I love ___ breakfast in bed on my birthday.","o":["being brought","bringing","be brought","to bring"],"h":"Someone brings it to me.","e":"love <b>being brought</b> breakfast."},
+        {"type":"mc","q":"Everyone wants ___ seriously.","o":["to be taken","being taken","to take","taken"],"h":"want + to. Other people take you seriously.","e":"want <b>to be taken</b> seriously."},
+        {"type":"mc","q":"We stood and watched the trees ___ down.","o":["being cut","cutting","be cut","to be cut"],"h":"Workers were cutting them.","e":"watch the trees <b>being cut</b> down."},
+        {"type":"mc","q":"There's a risk of the match ___ because of the snow.","o":["being cancelled","cancelling","be cancelled","to cancel"],"h":"After 'of'. The organisers might cancel it.","e":"risk of <b>being cancelled</b>."},
+        {"type":"mc","q":"She remembers ___ to the zoo by her grandfather.","o":["being taken","taking","to be taking","took"],"h":"Her grandfather took her.","e":"remember <b>being taken</b>."}
+      ]},
+    { id:"deppreps", title:"Words + prepositions",
+      explain:`
+<section><h3>Why it matters</h3>
+<p>Many verbs, nouns and adjectives always take the same preposition.</p>
+<p>Learn them together, as one block.</p></section>
+<section><h3>Verb + preposition</h3>
+<dl class="pairs">
+<dt>to</dt><dd>refer to, contribute to, belong to, react to, lead to</dd>
+<dt>on</dt><dd>depend on, rely on, focus on, insist on</dd>
+<dt>in</dt><dd>result in, specialise in, succeed in, invest in</dd>
+<dt>from</dt><dd>suffer from, recover from, benefit from, differ from</dd>
+<dt>of</dt><dd>consist of, approve of, dispose of</dd>
+</dl>
+<p class="exs">This word <b>refers to</b> a type of bird.</p></section>
+<section><h3>Noun + preposition</h3>
+<dl class="pairs">
+<dt>in</dt><dd>a rise in, a fall in, a decline in, an increase in</dd>
+<dt>to</dt><dd>a threat to, a solution to, a reaction to, a testament to</dd>
+<dt>of</dt><dd>evidence of, a lack of, the cause of</dd>
+<dt>for</dt><dd>demand for, a reason for, a need for</dd>
+</dl>
+<p class="exs">There has been <b>a rise in</b> prices.</p></section>
+<section><h3>Adjective + preposition</h3>
+<p class="exs">responsible <b>for</b> · aware <b>of</b> · similar <b>to</b> · famous <b>for</b> · capable <b>of</b> · keen <b>on</b></p></section>
+<section><h3>Then -ing</h3>
+<p>After the preposition, a verb takes -ing.</p>
+<p class="exs">She succeeded <b>in getting</b> the job.</p></section>`,
+      items:[
+        {"type":"mc","q":"The word 'flora' refers ___ the plants of a particular area.","o":["to","at","for","about"],"h":"refer + ?","e":"refer <b>to</b>."},
+        {"type":"mc","q":"Tourism contributes ___ the local economy in many ways.","o":["to","for","with","at"],"h":"contribute + ?","e":"contribute <b>to</b>."},
+        {"type":"mc","q":"Plastic in the ocean is a serious threat ___ sea turtles.","o":["to","for","of","against"],"h":"a threat + ?","e":"a threat <b>to</b>."},
+        {"type":"mc","q":"There has been a sharp decline ___ the number of bees.","o":["in","of","at","on"],"h":"a decline + ? (the thing that goes down)","e":"a decline <b>in</b>."},
+        {"type":"mc","q":"The final result will depend ___ the weather.","o":["on","of","from","to"],"h":"depend + ?","e":"depend <b>on</b>."},
+        {"type":"mc","q":"The old bridge was a testament ___ the skill of its builders.","o":["to","of","for","about"],"h":"a testament + ?","e":"a testament <b>to</b> = clear proof of something good."},
+        {"type":"mc","q":"Scientists have found no evidence ___ life on Mars.","o":["of","for","to","about"],"h":"evidence + ?","e":"evidence <b>of</b>."},
+        {"type":"mc","q":"Heavy rain resulted ___ flooding across the region.","o":["in","to","from","on"],"h":"result + ? (the effect comes after)","e":"result <b>in</b> + effect."},
+        {"type":"mc","q":"Many older people suffer ___ back pain.","o":["from","of","with","by"],"h":"suffer + ?","e":"suffer <b>from</b>."},
+        {"type":"mc","q":"The team consists ___ eleven players and a coach.","o":["of","in","from","with"],"h":"consist + ?","e":"consist <b>of</b>."},
+        {"type":"mc","q":"Who is responsible ___ looking after the animals?","o":["for","of","to","with"],"h":"responsible + ?","e":"responsible <b>for</b>."},
+        {"type":"mc","q":"There's a growing demand ___ electric cars.","o":["for","of","to","on"],"h":"demand + ?","e":"demand <b>for</b>."},
+        {"type":"mc","q":"Most people aren't aware ___ how much water they use.","o":["of","about","for","with"],"h":"aware + ?","e":"aware <b>of</b>."},
+        {"type":"mc","q":"She finally succeeded ___ getting a place at university.","o":["in","on","at","to"],"h":"succeed + ?","e":"succeed <b>in</b> + -ing."},
+        {"type":"mc","q":"Everyone benefits ___ a good night's sleep.","o":["from","of","with","for"],"h":"benefit + ?","e":"benefit <b>from</b>."},
+        {"type":"mc","q":"Nobody has found a solution ___ the traffic problem yet.","o":["to","for","of","at"],"h":"a solution + ?","e":"a solution <b>to</b>."}
+      ]},
+    CLASS_2026_11_25.grammar.find(g=>g.id==="rel"),
+    { id:"link3", title:"Linkers: as such, therefore, even so",
+      explain:`
+<section><h3>Where they go</h3>
+<p>These linkers usually start a new sentence and refer back to the one before.</p>
+<p>Most take a comma after them.</p>
+<p class="exs">The museum is free. <b>As such</b>, it's always busy.</p></section>
+<section><h3>Result</h3>
+<dl class="pairs">
+<dt>as such</dt><dd>because of what it is<i>He's the captain. <b>As such</b>, he speaks for the team.</i></dd>
+<dt>therefore / thus</dt><dd>so (formal)<i>It was late. <b>Therefore</b>, we left.</i></dd>
+<dt>as a result / consequently</dt><dd>because of that<i>It rained. <b>As a result</b>, the match was off.</i></dd>
+<dt>hence</dt><dd>that's why (+ noun or clause)<i>It's cheap, <b>hence</b> its popularity.</i></dd>
+</dl></section>
+<section><h3>Contrast</h3>
+<dl class="pairs">
+<dt>even so</dt><dd>but still<i>The hotel was old. <b>Even so</b>, we loved it.</i></dd>
+<dt>nevertheless / however</dt><dd>but<i>It's hard. <b>Nevertheless</b>, it's worth it.</i></dd>
+<dt>that said</dt><dd>but, after saying that<i>It's expensive. <b>That said</b>, it's very good.</i></dd>
+</dl></section>
+<section><h3>Adding</h3>
+<dl class="pairs">
+<dt>moreover / furthermore</dt><dd>and also (formal)</dd>
+<dt>in doing so</dt><dd>by doing that<i>She helped others and, <b>in doing so</b>, helped herself.</i></dd>
+</dl></section>
+<section><h3>Watch out</h3>
+<p><b>as such</b> needs a noun before it to refer to (a role, a type of thing).</p>
+<p class="exs no">As such the weather was bad, we stayed in. ✗</p></section>`,
+      items:[
+        {"type":"mc","q":"She's the head of the school. ___, she has to attend every meeting.","o":["As such","Even so","That said","Whereas"],"h":"Because of her role.","e":"<b>As such</b> = because of what she is."},
+        {"type":"mc","q":"The flight was delayed for six hours. ___, we still made it to the wedding.","o":["Even so","Therefore","As such","Hence"],"h":"Something surprising happens anyway.","e":"<b>Even so</b> = but still."},
+        {"type":"mc","q":"The bridge is unsafe. ___, it will be closed until further notice.","o":["Therefore","Nevertheless","Even so","Although"],"h":"A result.","e":"<b>Therefore</b> = so."},
+        {"type":"mc","q":"The restaurant is quite expensive. ___, the food is excellent.","o":["That said","As such","Therefore","Hence"],"h":"A contrast that adds balance.","e":"<b>That said</b> = but, after saying that."},
+        {"type":"mc","q":"The village has no shops, ___ the need for a weekly market.","o":["hence","even so","nevertheless","however"],"h":"That's why there is a need. Followed by a noun.","e":"<b>hence</b> + noun = that's why."},
+        {"type":"mc","q":"He volunteered at the shelter and, ___, found the career he loves.","o":["in doing so","even so","that said","as such"],"h":"By doing that.","e":"<b>in doing so</b> = by doing that."},
+        {"type":"mc","q":"The report was badly written. ___, it contained several factual mistakes.","o":["Moreover","Even so","Hence","Therefore"],"h":"Adding another bad point.","e":"<b>Moreover</b> = and also."},
+        {"type":"mc","q":"The castle is a protected monument. ___, it cannot be changed without permission.","o":["As such","Even so","That said","Whereas"],"h":"Because of what it is.","e":"<b>As such</b> = because it is a protected monument."},
+        {"type":"mc","q":"The training was really hard. ___, nobody gave up.","o":["Nevertheless","Therefore","Thus","Consequently"],"h":"A contrast.","e":"<b>Nevertheless</b> = but."},
+        {"type":"mc","q":"Fewer people are buying CDs. ___, many music shops have closed.","o":["As a result","Even so","That said","However"],"h":"A result.","e":"<b>As a result</b> = because of that."},
+        {"type":"mc","q":"The roads were icy, ___ the number of accidents.","o":["hence","therefore","as such","even so"],"h":"+ noun after a comma.","e":"<b>hence</b> + noun."},
+        {"type":"mc","q":"She didn't study much. ___, she got the highest mark in the class.","o":["Even so","As such","Thus","Hence"],"h":"Surprising result.","e":"<b>Even so</b> = but still."},
+        {"type":"mc","q":"The festival is run by volunteers. ___, it relies on donations.","o":["As such","Even so","That said","Although"],"h":"Because of what the festival is.","e":"<b>As such</b> = because of that."},
+        {"type":"mc","q":"Prices have gone up. ___, fewer tourists are visiting the island.","o":["Consequently","Nevertheless","Even so","That said"],"h":"A result.","e":"<b>Consequently</b> = as a result."},
+        {"type":"mc","q":"The plan is simple. ___, it may take years to complete.","o":["That said","Therefore","As such","Hence"],"h":"A contrast with the first sentence.","e":"<b>That said</b> = but."},
+        {"type":"mc","q":"The water was polluted and ___ unsafe to drink.","o":["thus","even so","that said","nevertheless"],"h":"And so (formal), inside a sentence.","e":"<b>thus</b> = so."}
+      ]},
+    { id:"howq", title:"How much, how many, how + adjective",
+      explain:`
+<section><h3>how + a word</h3>
+<dl class="pairs">
+<dt>how much</dt><dd>+ uncountable / quantity<i><b>how much</b> money · <b>how much</b> they enjoy it</i></dd>
+<dt>how many</dt><dd>+ plural<i><b>how many</b> people</i></dd>
+<dt>how + adjective</dt><dd><i><b>how long</b> · <b>how far</b> · <b>how important</b></i></dd>
+<dt>how + adverb</dt><dd><i><b>how often</b> · <b>how quickly</b></i></dd>
+</dl></section>
+<section><h3>Inside a sentence</h3>
+<p>Normal order: subject + verb. No do / does / did.</p>
+<p class="exs">How much <b>does it cost</b>? → I don't know how much <b>it costs</b>.</p></section>
+<section><h3>As the subject</h3>
+<p>The whole how-part can be the subject. The verb is singular.</p>
+<p class="exs"><b>How long it will take</b> is not clear.</p>
+<p class="exs">Just <b>how much</b> they learnt <b>is</b> another question.</p></section>
+<section><h3>just, exactly</h3>
+<p><b>just how</b> / <b>exactly how</b> = to stress how big or important.</p>
+<p class="exs">Nobody realised <b>just how</b> dangerous the road was.</p></section>
+<section><h3>Watch out</h3>
+<p class="exs no">I don't know how much does it cost. ✗</p>
+<p class="exs no">Just what much they paid is a secret. ✗</p></section>`,
+      items:[
+        {"type":"mc","q":"Nobody knows ___ the repairs will cost.","o":["how much","how many","what much","how"],"h":"Cost: a quantity of money.","e":"<b>how much</b> it will cost."},
+        {"type":"mc","q":"I didn't realise just ___ tired I was until I sat down.","o":["how","what","so","such"],"h":"+ adjective (tired).","e":"just <b>how</b> + adjective."},
+        {"type":"mc","q":"Can you tell me how long ___?","o":["the journey takes","does the journey take","takes the journey","the journey does take"],"h":"Inside a sentence: subject + verb.","e":"how long <b>the journey takes</b>."},
+        {"type":"mc","q":"___ people will come to the party is still a mystery.","o":["How many","How much","What many","How"],"h":"People: plural.","e":"<b>How many</b> + plural."},
+        {"type":"mc","q":"How often we should water the plants ___ on the season.","o":["depends","depend","does depend","are depending"],"h":"The how-part is the subject: singular verb.","e":"How often… <b>depends</b>."},
+        {"type":"mc","q":"The film shows ___ difficult life was for miners.","o":["how","what","which","so"],"h":"+ adjective (difficult).","e":"<b>how</b> difficult."},
+        {"type":"mc","q":"Exactly ___ the money was spent has never been explained.","o":["how","what","which","whose"],"h":"The way it was spent.","e":"<b>how</b> = the way."},
+        {"type":"mc","q":"I wonder how far ___ from here to the coast.","o":["it is","is it","it does","does it"],"h":"Subject + verb.","e":"how far <b>it is</b>."},
+        {"type":"mc","q":"She asked me ___ time I spend on my phone.","o":["how much","how many","how long","how often"],"h":"Time here is uncountable.","e":"<b>how much</b> time."},
+        {"type":"mc","q":"Just how much the visitors enjoyed the show ___ hard to say.","o":["is","are","were","do"],"h":"The how-part is one idea: singular.","e":"Just how much… <b>is</b> hard to say."},
+        {"type":"mc","q":"Scientists want to find out how quickly the ice ___.","o":["is melting","is it melting","does melt","melting"],"h":"Subject + verb.","e":"how quickly the ice <b>is melting</b>."},
+        {"type":"mc","q":"We were amazed at ___ the children had learnt in a week.","o":["how much","how many","how","what much"],"h":"An amount of learning (uncountable).","e":"<b>how much</b> they had learnt."},
+        {"type":"mc","q":"It's hard to say ___ the new law will change things.","o":["how much","how many","how long","what much"],"h":"To what amount.","e":"<b>how much</b> it will change."},
+        {"type":"mc","q":"Do you remember ___ we paid for the tickets?","o":["how much","how many","how long","how often"],"h":"Paid: an amount of money.","e":"<b>how much</b> we paid."},
+        {"type":"mc","q":"The guide explained just ___ important the river was for the city.","o":["how","so","what","such"],"h":"+ adjective (important).","e":"just <b>how</b> important."},
+        {"type":"mc","q":"___ many species live in the forest is still unknown.","o":["How","What","So","Which"],"h":"___ many + plural.","e":"<b>How</b> many species."}
+      ]}
+  ],
+  phrasal: {
+    entries:[
+      {"term":"bounce back","key":"back","m":"recover quickly after a bad time","ex":"The town {bounced back} after the floods.","ex2":"Sales {bounced back} in the summer.","alt":["up","off","over"]},
+      {"term":"bring back","key":"back","m":"start using something again","ex":"They want to {bring back} the old tram line.","ex2":"The school {brought back} uniforms.","alt":["up","in","about"]},
+      {"term":"carry on","key":"on","m":"continue","ex":"If the pain {carries on}, see a doctor.","ex2":"We {carried on} walking in the rain.","alt":["out","off","over"]},
+      {"term":"cut out","key":"out","m":"stop eating or doing something","ex":"I've {cut out} sugar completely.","ex2":"Try to {cut out} snacks between meals.","alt":["off","in","away"]},
+      {"term":"die down","key":"down","m":"become less strong or loud","ex":"We waited for the wind to {die down}.","ex2":"The noise finally {died down}.","alt":["out","off","away"]},
+      {"term":"go off","key":"off","m":"start ringing (an alarm)","ex":"The alarm {went off} at 6 am.","ex2":"A car alarm {went off} in the street.","alt":["out","on","up"]},
+      {"term":"keep down","key":"down","m":"stop something from growing or rising","ex":"We need to {keep down} costs.","ex2":"Cats help {keep down} the number of mice.","alt":["off","up","back"]},
+      {"term":"look out for","key":"out","m":"watch carefully to see or find something","ex":"{Look out for} rare birds on the walk.","ex2":"Walkers should {look out for} snakes.","alt":["up","after","into"]},
+      {"term":"point out","key":"out","m":"tell someone a fact they hadn't noticed","ex":"She {pointed out} a mistake in my essay.","ex2":"Experts {point out} that the data is old.","alt":["up","off","over"]},
+      {"term":"put forward","key":"forward","m":"suggest an idea or plan","ex":"He {put forward} a plan to save the park.","ex2":"Several ideas were {put forward}.","alt":["up","off","on"]},
+      {"term":"round up","key":"up","m":"bring animals or people together in one place","ex":"The farmer {rounded up} the cows.","ex2":"The dogs help to {round up} the sheep.","alt":["out","off","down"]},
+      {"term":"set aside","key":"aside","m":"keep for a special purpose","ex":"The land was {set aside} for wildlife.","ex2":"{Set aside} an hour a day to study.","alt":["away","off","out"]},
+      {"term":"spread out","key":"out","m":"move apart to cover a large area","ex":"The volunteers {spread out} across the field.","ex2":"The animals {spread out} to look for food.","alt":["off","over","up"]},
+      {"term":"step up","key":"up","m":"increase the amount or speed of something","ex":"Police have {stepped up} checks on the roads.","ex2":"We need to {step up} our efforts.","alt":["in","on","over"]},
+      {"term":"take over","key":"over","m":"take control of a place or a role","ex":"Weeds have {taken over} the garden.","ex2":"A new manager {took over} in May.","alt":["out","up","off"]},
+      {"term":"wipe out","key":"out","m":"destroy or kill completely","ex":"The disease {wiped out} most of the trees.","ex2":"The storm {wiped out} the village's crops.","alt":["off","away","down"]}
+    ],
+    items:[
+      {"type":"mc","q":"After losing in the first round, the team ___ and won the next three games.","o":["bounced back","died down","wiped out","went off"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>bounce back</b> = recover quickly after a bad time."},
+      {"type":"mc","q":"Many people would like the city to ___ the old night buses.","o":["bring back","cut out","spread out","keep down"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>bring back</b> = start using something again."},
+      {"type":"mc","q":"Don't stop! ___ reading, I'm listening.","o":["Carry on","Point out","Take over","Round up"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>carry on</b> = continue."},
+      {"type":"mc","q":"My doctor told me to ___ fizzy drinks.","o":["cut out","set aside","look out for","step up"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>cut out</b> = stop eating or doing something."},
+      {"type":"mc","q":"The fans were shouting, but the noise ___ when the players came back.","o":["died down","bounced back","took over","put forward"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>die down</b> = become less strong or loud."},
+      {"type":"mc","q":"Everybody left the building when the fire alarm ___.","o":["went off","carried on","stepped up","spread out"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>go off</b> = start ringing."},
+      {"type":"mc","q":"Planting trees in the streets helps to ___ the summer temperatures.","o":["keep down","bring back","wipe out","round up"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>keep down</b> = stop something from rising."},
+      {"type":"mc","q":"When you're in the forest, ___ the red signs on the trees.","o":["look out for","carry on","cut out","die down"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>look out for</b> = watch carefully to find something."},
+      {"type":"mc","q":"My teacher ___ that my essay was far too long.","o":["pointed out","took over","bounced back","kept down"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>point out</b> = tell someone a fact."},
+      {"type":"mc","q":"At the meeting, the students ___ an idea for a school garden.","o":["put forward","went off","wiped out","spread out"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>put forward</b> = suggest an idea."},
+      {"type":"mc","q":"Every evening the shepherd ___ the goats and brings them back to the farm.","o":["rounds up","points out","cuts out","sets aside"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>round up</b> = bring animals together."},
+      {"type":"mc","q":"Part of the budget has been ___ for new computers.","o":["set aside","died down","carried on","looked out for"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>set aside</b> = keep for a special purpose."},
+      {"type":"mc","q":"The search team ___ to cover as much ground as possible.","o":["spread out","went off","brought back","bounced back"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>spread out</b> = move apart to cover a large area."},
+      {"type":"mc","q":"The council has ___ its campaign against litter.","o":["stepped up","died down","gone off","rounded up"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>step up</b> = increase."},
+      {"type":"mc","q":"Some invasive plants can ___ a whole lake in a few years.","o":["take over","cut out","point out","carry on"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>take over</b> = take control of a place."},
+      {"type":"mc","q":"A single cold winter could ___ the whole population of butterflies.","o":["wipe out","put forward","keep down","set aside"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>wipe out</b> = destroy completely."}
+    ]
+  },
+  colloc: {
+    entries:[
+      {"term":"call into question","key":"call","m":"make people doubt something","ex":"These results {call into question} the old theory.","ex2":"Nobody wants to {call into question} her honesty.","alt":["send","throw","push"]},
+      {"term":"suffer a decline","key":"suffer","m":"go down in number or quality","ex":"Bee numbers could {suffer a decline} this year.","ex2":"Small towns often {suffer a decline} when factories close.","alt":["fall","drop","lose"]},
+      {"term":"pose a threat","key":"pose","m":"be a danger","ex":"Pollution can {pose a threat} to wildlife.","ex2":"Strong winds may {pose a threat} to the coast.","alt":["do","set","bring"]},
+      {"term":"implement measures","key":"implement","m":"put planned actions into practice","ex":"The city will {implement measures} to cut traffic.","ex2":"Schools must {implement measures} against bullying.","alt":["imply","improve","complete"]},
+      {"term":"attract crowds","key":"attract","m":"make lots of people come","ex":"Street markets always {attract crowds} on Saturdays.","ex2":"Free concerts {attract crowds} from all over Spain.","alt":["pull","bring","draw"]},
+      {"term":"take a shortcut","key":"take","m":"use a quicker way","ex":"Let's {take a shortcut} through the park.","ex2":"Don't {take a shortcut} across the fields.","alt":["make","do","get"]},
+      {"term":"raise the alarm","key":"raise","m":"warn people that there is danger","ex":"If you see smoke, {raise the alarm}.","ex2":"Scientists continue to {raise the alarm} about plastic.","alt":["rise","lift","put"]},
+      {"term":"conduct a survey","key":"conduct","m":"ask many people questions to get information","ex":"We want to {conduct a survey} of 200 students.","ex2":"The council will {conduct a survey} on transport.","alt":["make","lead","perform"]},
+      {"term":"take steps","key":"take","m":"do things to deal with a problem","ex":"The school must {take steps} to reduce waste.","ex2":"We must {take steps} to protect the river.","alt":["make","do","give"]},
+      {"term":"reach a peak","key":"reach","m":"get to the highest point","ex":"Visitor numbers {reach a peak} in August.","ex2":"Prices often {reach a peak} before the holidays.","alt":["arrive","get","achieve"]},
+      {"term":"issue a warning","key":"issue","m":"officially tell people about a danger","ex":"The police {issue a warning} about fake emails every year.","ex2":"The weather service may {issue a warning} for snow.","alt":["make","say","tell"]},
+      {"term":"follow a diet","key":"follow","m":"eat only what a plan allows","ex":"My sister and I {follow a diet} without meat.","ex2":"It's hard to {follow a diet} at Christmas.","alt":["keep","take","do"]},
+      {"term":"lose weight","key":"lose","m":"become thinner","ex":"Cycling to work can help you {lose weight}.","ex2":"Exercise helps you {lose weight}.","alt":["miss","drop","reduce"]},
+      {"term":"run a test","key":"run","m":"do a test to check something","ex":"The lab will {run a test} on the water.","ex2":"The doctor wants to {run a test} on your blood.","alt":["make","pass","go"]},
+      {"term":"gain popularity","key":"gain","m":"become more popular","ex":"Padel continues to {gain popularity} in Spain.","ex2":"Shows like this {gain popularity} very fast.","alt":["win","earn","get"]},
+      {"term":"keep track of","key":"keep","m":"record or follow changes","ex":"Rangers {keep track of} the wolves with collars.","ex2":"I {keep track of} my spending in an app.","alt":["take","hold","make"]}
+    ],
+    items:[
+      {"type":"mc","q":"The leaked emails ___ the minister's version of events.","o":["called into question","took a shortcut","lost weight","gained popularity"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>call into question</b> = make people doubt something."},
+      {"type":"mc","q":"Since the factory closed, the small town has ___.","o":["suffered a decline","raised the alarm","run a test","followed a diet"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>suffer a decline</b> = go down in number or quality."},
+      {"type":"mc","q":"Rising sea levels ___ to many coastal cities.","o":["pose a threat","take steps","attract crowds","keep track of"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>pose a threat</b> = be a danger."},
+      {"type":"mc","q":"The government has ___ to reduce air pollution in big cities.","o":["implemented measures","lost weight","reached a peak","called into question"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>implement measures</b> = put planned actions into practice."},
+      {"type":"mc","q":"The Christmas lights in the main square always ___.","o":["attract crowds","issue a warning","conduct a survey","suffer a decline"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>attract crowds</b> = make lots of people come."},
+      {"type":"mc","q":"We were late, so we ___ through the car park.","o":["took a shortcut","posed a threat","gained popularity","ran a test"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>take a shortcut</b> = use a quicker way."},
+      {"type":"mc","q":"A passer-by ___ when he saw water coming under the door.","o":["raised the alarm","kept track of","followed a diet","reached a peak"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>raise the alarm</b> = warn people about danger."},
+      {"type":"mc","q":"The magazine ___ to find out what teenagers read.","o":["conducted a survey","lost weight","took a shortcut","attracted crowds"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>conduct a survey</b> = ask many people questions."},
+      {"type":"mc","q":"The hospital has ___ to cut waiting times.","o":["taken steps","suffered a decline","called into question","posed a threat"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>take steps</b> = do things to deal with a problem."},
+      {"type":"mc","q":"Use of the swimming pool usually ___ in July.","o":["reaches a peak","issues a warning","implements measures","takes a shortcut"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>reach a peak</b> = get to the highest point."},
+      {"type":"mc","q":"The coastguard has ___ about strong waves this weekend.","o":["issued a warning","gained popularity","followed a diet","kept track of"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>issue a warning</b> = officially tell people about a danger."},
+      {"type":"mc","q":"My brother is ___ that doesn't allow bread or pasta.","o":["following a diet","running a test","raising the alarm","reaching a peak"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>follow a diet</b> = eat only what a plan allows."},
+      {"type":"mc","q":"She ___ after she started walking to work every day.","o":["lost weight","took steps","conducted a survey","attracted crowds"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>lose weight</b> = become thinner."},
+      {"type":"mc","q":"Before opening the new bridge, engineers ___ with heavy lorries.","o":["ran a test","suffered a decline","posed a threat","lost weight"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>run a test</b> = do a test to check something."},
+      {"type":"mc","q":"Cycling to school has ___ since the new bike lanes opened.","o":["gained popularity","raised the alarm","implemented measures","called into question"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>gain popularity</b> = become more popular."},
+      {"type":"mc","q":"Scientists use tiny trackers to ___ the birds' journeys.","o":["keep track of","take a shortcut","follow a diet","issue a warning"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>keep track of</b> = record or follow changes."}
+    ]
+  },
+  fixed: {
+    entries:[
+      {"term":"a testament to","key":"testament","m":"clear proof that something is good","ex":"The full stadium is {a testament to} the club's success.","ex2":"Her recovery is {a testament to} her strength.","alt":["proof","sign","symbol"]},
+      {"term":"evidence of","key":"of","m":"facts that show something is true","ex":"There's no {evidence of} life on the moon.","ex2":"We found {evidence of} mice in the kitchen.","alt":["for","to","about"]},
+      {"term":"as such","key":"such","m":"because of what it is","ex":"It's a holiday. {As such}, the shops are closed.","ex2":"He's the doctor and, {as such}, he decides.","alt":["so","well","much"]},
+      {"term":"in moderation","key":"moderation","m":"not too much","ex":"Chocolate is fine {in moderation}.","ex2":"Use your phone {in moderation}.","alt":["moderate","modesty","measure"]},
+      {"term":"contribute to","key":"to","m":"help to cause something","ex":"Stress can {contribute to} health problems.","ex2":"Everyone {contributed to} the project.","alt":["for","with","in"]},
+      {"term":"refer to","key":"to","m":"mean or talk about","ex":"What does this symbol {refer to}?","ex2":"In this text, 'it' seems to {refer to} the river.","alt":["at","for","on"]},
+      {"term":"combined with","key":"with","m":"together with","ex":"Rain {combined with} wind made the walk hard.","ex2":"Sleep {combined with} exercise helps you focus.","alt":["to","by","at"]},
+      {"term":"on the decline","key":"on","m":"going down","ex":"Smoking is {on the decline}.","ex2":"Bird numbers are {on the decline}.","alt":["in","at","under"]},
+      {"term":"on the rise","key":"on","m":"going up","ex":"House prices are {on the rise}.","ex2":"Online shopping is {on the rise}.","alt":["in","at","up"]},
+      {"term":"under threat","key":"under","m":"in danger","ex":"The forest is {under threat} from fires.","ex2":"Many jobs are {under threat}.","alt":["in","on","at"]},
+      {"term":"in the wild","key":"in","m":"in nature, not in a zoo","ex":"Pandas are rare {in the wild}.","ex2":"I've never seen a fox {in the wild}.","alt":["at","on","into"]},
+      {"term":"in the event of","key":"event","m":"if something happens","ex":"{In the event of} fire, use the stairs.","ex2":"Call this number {in the event of} an accident.","alt":["case","fact","moment"]},
+      {"term":"with regard to","key":"regard","m":"about","ex":"I'm writing {with regard to} your letter.","ex2":"{With regard to} prices, nothing has changed.","alt":["relation","respect","reference"]},
+      {"term":"at random","key":"random","m":"without a plan or pattern","ex":"Five students were chosen {at random}.","ex2":"The winner is picked {at random}.","alt":["chance","luck","order"]},
+      {"term":"in place of","key":"place","m":"instead of","ex":"Use honey {in place of} sugar.","ex2":"A new school was built {in place of} the old one.","alt":["stead","front","spite"]},
+      {"term":"prior to","key":"prior","m":"before (formal)","ex":"Please arrive 15 minutes {prior to} the exam.","ex2":"{Prior to} the match, the team trained hard.","alt":["previous","former","ahead"]}
+    ],
+    items:[
+      {"type":"mc","q":"The beautiful old buildings are ___ the skill of local craftsmen.","o":["a testament to","on the rise","at random","prior to"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>a testament to</b> = clear proof that something is good."},
+      {"type":"mc","q":"The police found no ___ a break-in.","o":["evidence of","in place of","combined with","under threat"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>evidence of</b> = facts that show something is true."},
+      {"type":"mc","q":"The park is a nature reserve and, ___, dogs must be kept on a lead.","o":["as such","in moderation","at random","on the decline"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>as such</b> = because of what it is."},
+      {"type":"mc","q":"Coffee isn't bad for you if you drink it ___.","o":["in moderation","under threat","prior to","with regard to"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>in moderation</b> = not too much."},
+      {"type":"mc","q":"Too much screen time can ___ poor sleep.","o":["contribute to","refer to","in place of","as such"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>contribute to</b> = help to cause something."},
+      {"type":"mc","q":"In this text, 'they' ___ the farmers, not the tourists.","o":["refers to","contributes to","combined with","evidence of"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>refer to</b> = mean or talk about."},
+      {"type":"mc","q":"Hard work ___ a bit of luck helped her win the prize.","o":["combined with","prior to","on the rise","in the wild"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>combined with</b> = together with."},
+      {"type":"mc","q":"Sales of printed newspapers have been ___ for years.","o":["on the decline","in the event of","a testament to","at random"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>on the decline</b> = going down."},
+      {"type":"mc","q":"The number of electric scooters in the city is ___.","o":["on the rise","in moderation","with regard to","in place of"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>on the rise</b> = going up."},
+      {"type":"mc","q":"The old cinema is ___ because the owners want to build flats.","o":["under threat","in the wild","as such","evidence of"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>under threat</b> = in danger."},
+      {"type":"mc","q":"Lions ___ usually hunt at night.","o":["in the wild","on the rise","prior to","combined with"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>in the wild</b> = in nature, not in a zoo."},
+      {"type":"mc","q":"___ a power cut, the lifts will stop working.","o":["In the event of","With regard to","On the decline","A testament to"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>in the event of</b> = if something happens."},
+      {"type":"mc","q":"I have a question ___ the homework for Friday.","o":["with regard to","in moderation","under threat","at random"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>with regard to</b> = about."},
+      {"type":"mc","q":"The computer chooses the questions ___, so every test is different.","o":["at random","in the wild","contribute to","on the rise"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>at random</b> = without a plan."},
+      {"type":"mc","q":"Many cafés now offer oat milk ___ cow's milk.","o":["in place of","prior to","evidence of","as such"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>in place of</b> = instead of."},
+      {"type":"mc","q":"All passengers must show their passports ___ boarding.","o":["prior to","combined with","in moderation","under threat"],"h":"Read the whole sentence. Which expression makes sense here?","e":"<b>prior to</b> = before."}
+    ]
+  },
+  tests: [
+    { title:"The village festival",
+      body:"Every spring, a small village near Teruel holds a festival that [1] from all over the region. In the past, it [2] because young people were moving to the cities. Now it's [3] again. The best moment is when the shepherds [4] the goats in the main square. Visitors are asked to [5] pickpockets, as the square gets very busy. The festival's success is [6] the hard work of the villagers.",
+      gaps:[
+        {"k":"colloc","t":"attract crowds","o":["attracts crowds","poses a threat","loses weight","runs a test"]},
+        {"k":"colloc","t":"suffer a decline","o":["suffered a decline","took a shortcut","issued a warning","gained popularity"]},
+        {"k":"fixed","t":"on the rise","o":["on the rise","in moderation","at random","prior to"]},
+        {"k":"phrasal","t":"round up","o":["round up","cut out","point out","die down"]},
+        {"k":"phrasal","t":"look out for","o":["look out for","bounce back","keep down","set aside"]},
+        {"k":"fixed","t":"a testament to","o":["a testament to","in place of","in the wild","with regard to"]}
+      ]},
+    { title:"Healthy habits",
+      body:"Last year I decided to [1] for a few months. I didn't [2] anything I loved; I just ate it [3]. I also started walking to school and, when I was late, I never [4]. After three months I had [5], and I felt much better. Walking every day, [6] better sleep, made a huge difference.",
+      gaps:[
+        {"k":"colloc","t":"follow a diet","o":["follow a diet","raise the alarm","conduct a survey","pose a threat"]},
+        {"k":"phrasal","t":"cut out","o":["cut out","round up","go off","wipe out"]},
+        {"k":"fixed","t":"in moderation","o":["in moderation","under threat","on the decline","in the event of"]},
+        {"k":"colloc","t":"take a shortcut","o":["took a shortcut","reached a peak","suffered a decline","kept track of"]},
+        {"k":"colloc","t":"lose weight","o":["lost weight","implemented measures","attracted crowds","issued a warning"]},
+        {"k":"fixed","t":"combined with","o":["combined with","prior to","at random","as such"]}
+      ]},
+    { title:"Saving the frogs",
+      body:"Frogs are [1] all over the world. Scientists say that a fungus could [2] whole populations. Some local councils have [3] to protect ponds, and in some areas frogs have started to [4]. Volunteers help to [5] the frogs every spring. Even so, experts [6] that there is still a lot to do.",
+      gaps:[
+        {"k":"fixed","t":"under threat","o":["under threat","in moderation","at random","in place of"]},
+        {"k":"phrasal","t":"wipe out","o":["wipe out","carry on","put forward","go off"]},
+        {"k":"colloc","t":"implement measures","o":["implemented measures","lost weight","followed a diet","took a shortcut"]},
+        {"k":"phrasal","t":"bounce back","o":["bounce back","die down","cut out","round up"]},
+        {"k":"colloc","t":"keep track of","o":["keep track of","raise the alarm","gain popularity","suffer a decline"]},
+        {"k":"phrasal","t":"point out","o":["point out","take over","step up","spread out"]}
+      ]}
+  ]
+};
+
 const EXAMS = [
-  { id:"linguaskill", name:"Linguaskill", weeks:[ CLASS_2026_11_25, CLASS_2026_11_11, CLASS_2026_11_04, CLASS_2026_10_28 ] },
+  { id:"linguaskill", name:"Linguaskill", weeks:[ CLASS_2026_12_16, CLASS_2026_11_25, CLASS_2026_11_11, CLASS_2026_11_04, CLASS_2026_10_28 ] },
   { id:"first", name:"B2 First", weeks:[] },
   { id:"advanced", name:"C1 Advanced", weeks:[] },
   { id:"proficiency", name:"C2 Proficiency", weeks:[] }
